@@ -1,0 +1,4462 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "es-ES",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "es-ES",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "dim_categoria",
+        "description": "Dimensión reducida de la jerarquía de producto. Grano: categoría+subcategoría. SCD Tipo 1.",
+        "columns": [
+          {
+            "name": "categoria_key",
+            "dataType": "int64",
+            "sourceColumn": "categoria_key",
+            "description": "Clave sustituta; -1 = desconocido.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "description": "Categoría (clave de negocio, parte 1).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sub_category",
+            "dataType": "string",
+            "sourceColumn": "sub_category",
+            "description": "Subcategoría (clave de negocio, parte 2).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "categoria_es",
+            "dataType": "string",
+            "sourceColumn": "categoria_es",
+            "description": "Nombre de la categoría en español.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_categoria",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"dim_categoria\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"categoria_key\", \"category\", \"sub_category\", \"categoria_es\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "dim_cliente",
+        "description": "Dimensión de clientes anonimizados (sin nombre). Grano: un cliente (customer_id). SCD Tipo 1.",
+        "columns": [
+          {
+            "name": "cliente_key",
+            "dataType": "int64",
+            "sourceColumn": "cliente_key",
+            "description": "Clave sustituta; -1 = desconocido.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "description": "Clave de negocio del cliente (código anonimizado).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "segment",
+            "dataType": "string",
+            "sourceColumn": "segment",
+            "description": "Segmento comercial (Consumer, Corporate, Home Office).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_cliente",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"dim_cliente\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"cliente_key\", \"customer_id\", \"segment\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "dim_fecha",
+        "description": "Dimensión de fechas generada (calendario 2012-2017). Grano: un día. Clave AAAAMMDD; -1 = desconocido. Rol doble: fecha de pedido y fecha de envío.",
+        "columns": [
+          {
+            "name": "fecha_key",
+            "dataType": "int64",
+            "sourceColumn": "fecha_key",
+            "description": "Clave sustituta inteligente AAAAMMDD; -1 = desconocido.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "fecha",
+            "dataType": "dateTime",
+            "sourceColumn": "fecha",
+            "description": "Fecha del calendario.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "dd/mm/yyyy"
+          },
+          {
+            "name": "anio",
+            "dataType": "int64",
+            "sourceColumn": "anio",
+            "description": "Año.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "semestre",
+            "dataType": "int64",
+            "sourceColumn": "semestre",
+            "description": "Semestre (1 o 2).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "trimestre",
+            "dataType": "int64",
+            "sourceColumn": "trimestre",
+            "description": "Trimestre (1 a 4).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "nombre_trimestre",
+            "dataType": "string",
+            "sourceColumn": "nombre_trimestre",
+            "description": "Etiqueta del trimestre (T1..T4).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "mes",
+            "dataType": "int64",
+            "sourceColumn": "mes",
+            "description": "Número de mes (1 a 12).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "nombre_mes",
+            "dataType": "string",
+            "sourceColumn": "nombre_mes",
+            "description": "Nombre del mes en español.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "sortByColumn": "mes"
+          },
+          {
+            "name": "anio_mes",
+            "dataType": "string",
+            "sourceColumn": "anio_mes",
+            "description": "Año y mes en formato AAAA-MM.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "inicio_mes",
+            "dataType": "dateTime",
+            "sourceColumn": "inicio_mes",
+            "description": "Primer día del mes (para series mensuales).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "dd/mm/yyyy"
+          },
+          {
+            "name": "semana_anio",
+            "dataType": "int64",
+            "sourceColumn": "semana_anio",
+            "description": "Semana ISO del año.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "dia",
+            "dataType": "int64",
+            "sourceColumn": "dia",
+            "description": "Día del mes.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "dia_semana",
+            "dataType": "int64",
+            "sourceColumn": "dia_semana",
+            "description": "Día de la semana (1 = lunes ... 7 = domingo).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "nombre_dia",
+            "dataType": "string",
+            "sourceColumn": "nombre_dia",
+            "description": "Nombre del día en español.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "sortByColumn": "dia_semana"
+          },
+          {
+            "name": "es_fin_semana",
+            "dataType": "boolean",
+            "sourceColumn": "es_fin_semana",
+            "description": "1 si es sábado o domingo.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_fecha",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"dim_fecha\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"fecha_key\", \"fecha\", \"anio\", \"semestre\", \"trimestre\", \"nombre_trimestre\", \"mes\", \"nombre_mes\", \"anio_mes\", \"inicio_mes\", \"semana_anio\", \"dia\", \"dia_semana\", \"nombre_dia\", \"es_fin_semana\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "dim_geografia",
+        "description": "Dimensión geográfica conformada de tres fuentes (orders, people y Banco Mundial). Grano: mercado+región+país+estado+ciudad+código postal. SCD Tipo 1.",
+        "columns": [
+          {
+            "name": "geografia_key",
+            "dataType": "int64",
+            "sourceColumn": "geografia_key",
+            "description": "Clave sustituta; -1 = desconocido.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "market",
+            "dataType": "string",
+            "sourceColumn": "market",
+            "description": "Mercado comercial (orders.csv).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "description": "Región comercial (orders.csv).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "country",
+            "dataType": "string",
+            "sourceColumn": "country",
+            "description": "País (orders.csv).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "state",
+            "dataType": "string",
+            "sourceColumn": "state",
+            "description": "Estado o provincia.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "description": "Ciudad.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataCategory": "City"
+          },
+          {
+            "name": "postal_code",
+            "dataType": "string",
+            "sourceColumn": "postal_code",
+            "description": "Código postal; \"Sin código\" si la fuente no lo trae.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "responsable_region",
+            "dataType": "string",
+            "sourceColumn": "responsable_region",
+            "description": "Código del gerente regional (people.csv).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "iso3_code",
+            "dataType": "string",
+            "sourceColumn": "iso3_code",
+            "description": "Código ISO-3 del país (Banco Mundial); N/A si no hay coincidencia.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "wb_region",
+            "dataType": "string",
+            "sourceColumn": "wb_region",
+            "description": "Región del Banco Mundial.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "income_level",
+            "dataType": "string",
+            "sourceColumn": "income_level",
+            "description": "Nivel de ingreso del país según el Banco Mundial.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "capital_city",
+            "dataType": "string",
+            "sourceColumn": "capital_city",
+            "description": "Capital del país (Banco Mundial).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_geografia",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"dim_geografia\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"geografia_key\", \"market\", \"region\", \"country\", \"state\", \"city\", \"postal_code\", \"responsable_region\", \"iso3_code\", \"wb_region\", \"income_level\", \"capital_city\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "dim_mercado",
+        "description": "Dimensión reducida de mercados comerciales. Grano: un mercado. SCD Tipo 1.",
+        "columns": [
+          {
+            "name": "mercado_key",
+            "dataType": "int64",
+            "sourceColumn": "mercado_key",
+            "description": "Clave sustituta; -1 = desconocido.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "market",
+            "dataType": "string",
+            "sourceColumn": "market",
+            "description": "Clave de negocio del mercado.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "mercado_es",
+            "dataType": "string",
+            "sourceColumn": "mercado_es",
+            "description": "Nombre del mercado en español.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "num_regiones",
+            "dataType": "int64",
+            "sourceColumn": "num_regiones",
+            "description": "Cantidad de regiones del mercado.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "num_paises",
+            "dataType": "int64",
+            "sourceColumn": "num_paises",
+            "description": "Cantidad de países del mercado.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_mercado",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"dim_mercado\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"mercado_key\", \"market\", \"mercado_es\", \"num_regiones\", \"num_paises\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "dim_modelo_ml",
+        "description": "Catálogo de modelos de minería de datos y la decisión de la matriz a la que apoyan. Grano: un modelo.",
+        "columns": [
+          {
+            "name": "modelo_key",
+            "dataType": "int64",
+            "sourceColumn": "modelo_key",
+            "description": "Clave sustituta; -1 = desconocido.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "codigo_modelo",
+            "dataType": "string",
+            "sourceColumn": "codigo_modelo",
+            "description": "Clave de negocio del modelo.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "nombre_modelo",
+            "dataType": "string",
+            "sourceColumn": "nombre_modelo",
+            "description": "Nombre del algoritmo.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "familia",
+            "dataType": "string",
+            "sourceColumn": "familia",
+            "description": "Familia de técnica (series temporales, clasificación...).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "decision_id",
+            "dataType": "string",
+            "sourceColumn": "decision_id",
+            "description": "Decisión de la matriz que apoya (D1..D6).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "notebook",
+            "dataType": "string",
+            "sourceColumn": "notebook",
+            "description": "Notebook de Python que lo entrena.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "parametros",
+            "dataType": "string",
+            "sourceColumn": "parametros",
+            "description": "Hiperparámetros finales elegidos.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "es_modelo_elegido",
+            "dataType": "boolean",
+            "sourceColumn": "es_modelo_elegido",
+            "description": "1 si es el modelo elegido para la decisión.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "fecha_entrenamiento",
+            "dataType": "dateTime",
+            "sourceColumn": "fecha_entrenamiento",
+            "description": "Fecha del último entrenamiento.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "dd/mm/yyyy"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_modelo_ml",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"dim_modelo_ml\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"modelo_key\", \"codigo_modelo\", \"nombre_modelo\", \"familia\", \"decision_id\", \"notebook\", \"parametros\", \"es_modelo_elegido\", \"fecha_entrenamiento\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "dim_modo_envio",
+        "description": "Dimensión de modos de envío con el SLA objetivo en días (política de servicio). Grano: un modo. SCD Tipo 1.",
+        "columns": [
+          {
+            "name": "modo_envio_key",
+            "dataType": "int64",
+            "sourceColumn": "modo_envio_key",
+            "description": "Clave sustituta; -1 = desconocido.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "ship_mode",
+            "dataType": "string",
+            "sourceColumn": "ship_mode",
+            "description": "Clave de negocio del modo de envío.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "sortByColumn": "orden"
+          },
+          {
+            "name": "modo_envio_es",
+            "dataType": "string",
+            "sourceColumn": "modo_envio_es",
+            "description": "Nombre del modo de envío en español.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "sortByColumn": "orden"
+          },
+          {
+            "name": "sla_dias_objetivo",
+            "dataType": "int64",
+            "sourceColumn": "sla_dias_objetivo",
+            "description": "Días máximos prometidos entre pedido y envío (política de servicio).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "orden",
+            "dataType": "int64",
+            "sourceColumn": "orden",
+            "description": "Orden de presentación (del más rápido al más lento).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_modo_envio",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"dim_modo_envio\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"modo_envio_key\", \"ship_mode\", \"modo_envio_es\", \"sla_dias_objetivo\", \"orden\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "dim_pais",
+        "description": "Dimensión de países conformada con atributos económicos del Banco Mundial. Grano: un país. SCD Tipo 1.",
+        "columns": [
+          {
+            "name": "pais_key",
+            "dataType": "int64",
+            "sourceColumn": "pais_key",
+            "description": "Clave sustituta; -1 = desconocido.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "country",
+            "dataType": "string",
+            "sourceColumn": "country",
+            "description": "Clave de negocio: nombre del país en Global Superstore.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataCategory": "Country"
+          },
+          {
+            "name": "market",
+            "dataType": "string",
+            "sourceColumn": "market",
+            "description": "Mercado comercial al que pertenece el país.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "iso3_code",
+            "dataType": "string",
+            "sourceColumn": "iso3_code",
+            "description": "Código ISO-3 (Banco Mundial).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "iso2_code",
+            "dataType": "string",
+            "sourceColumn": "iso2_code",
+            "description": "Código ISO-2 (Banco Mundial).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "wb_region",
+            "dataType": "string",
+            "sourceColumn": "wb_region",
+            "description": "Región del Banco Mundial.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "income_level",
+            "dataType": "string",
+            "sourceColumn": "income_level",
+            "description": "Nivel de ingreso (Banco Mundial).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "lending_type",
+            "dataType": "string",
+            "sourceColumn": "lending_type",
+            "description": "Tipo de préstamo del Banco Mundial (IBRD, IDA, Blend...).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "capital_city",
+            "dataType": "string",
+            "sourceColumn": "capital_city",
+            "description": "Capital del país.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "latitude",
+            "dataType": "double",
+            "sourceColumn": "latitude",
+            "description": "Latitud de la capital.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "longitude",
+            "dataType": "double",
+            "sourceColumn": "longitude",
+            "description": "Longitud de la capital.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "tiene_dato_wb",
+            "dataType": "boolean",
+            "sourceColumn": "tiene_dato_wb",
+            "description": "1 si el país se encontró en el catálogo del Banco Mundial.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_pais",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"dim_pais\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"pais_key\", \"country\", \"market\", \"iso3_code\", \"iso2_code\", \"wb_region\", \"income_level\", \"lending_type\", \"capital_city\", \"latitude\", \"longitude\", \"tiene_dato_wb\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "dim_prioridad",
+        "description": "Dimensión de prioridad del pedido. Grano: una prioridad. SCD Tipo 1.",
+        "columns": [
+          {
+            "name": "prioridad_key",
+            "dataType": "int64",
+            "sourceColumn": "prioridad_key",
+            "description": "Clave sustituta; -1 = desconocido.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "order_priority",
+            "dataType": "string",
+            "sourceColumn": "order_priority",
+            "description": "Clave de negocio de la prioridad.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "sortByColumn": "orden"
+          },
+          {
+            "name": "prioridad_es",
+            "dataType": "string",
+            "sourceColumn": "prioridad_es",
+            "description": "Prioridad en español.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "sortByColumn": "orden"
+          },
+          {
+            "name": "orden",
+            "dataType": "int64",
+            "sourceColumn": "orden",
+            "description": "Orden de presentación (1 = crítica).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_prioridad",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"dim_prioridad\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"prioridad_key\", \"order_priority\", \"prioridad_es\", \"orden\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "dim_producto",
+        "description": "Dimensión de productos. Grano: una versión de producto. SCD Tipo 2 sobre nombre, categoría y subcategoría.",
+        "columns": [
+          {
+            "name": "producto_key",
+            "dataType": "int64",
+            "sourceColumn": "producto_key",
+            "description": "Clave sustituta de la versión; -1 = desconocido.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "description": "Clave de negocio del producto.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "product_name",
+            "dataType": "string",
+            "sourceColumn": "product_name",
+            "description": "Nombre comercial del producto.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "description": "Categoría (Furniture, Office Supplies, Technology).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "sub_category",
+            "dataType": "string",
+            "sourceColumn": "sub_category",
+            "description": "Subcategoría (17 valores).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "fecha_inicio_vigencia",
+            "dataType": "dateTime",
+            "sourceColumn": "fecha_inicio_vigencia",
+            "description": "Inicio de vigencia de la versión (SCD2).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "dd/mm/yyyy"
+          },
+          {
+            "name": "fecha_fin_vigencia",
+            "dataType": "dateTime",
+            "sourceColumn": "fecha_fin_vigencia",
+            "description": "Fin de vigencia de la versión; NULL si está vigente.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "dd/mm/yyyy"
+          },
+          {
+            "name": "es_vigente",
+            "dataType": "boolean",
+            "sourceColumn": "es_vigente",
+            "description": "1 = versión vigente.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_producto",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"dim_producto\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"producto_key\", \"product_id\", \"product_name\", \"category\", \"sub_category\", \"fecha_inicio_vigencia\", \"fecha_fin_vigencia\", \"es_vigente\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "dim_responsable",
+        "description": "Dimensión de gerentes regionales (people.csv, código anonimizado). Grano: una región. SCD Tipo 1.",
+        "columns": [
+          {
+            "name": "responsable_key",
+            "dataType": "int64",
+            "sourceColumn": "responsable_key",
+            "description": "Clave sustituta; -1 = desconocido.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "description": "Clave de negocio: región comercial.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "market",
+            "dataType": "string",
+            "sourceColumn": "market",
+            "description": "Mercado de la región.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "responsable",
+            "dataType": "string",
+            "sourceColumn": "responsable",
+            "description": "Código anonimizado del gerente regional.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_responsable",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"dim_responsable\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"responsable_key\", \"region\", \"market\", \"responsable\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "dim_segmento",
+        "description": "Dimensión reducida del segmento comercial del cliente. Grano: un segmento. SCD Tipo 1.",
+        "columns": [
+          {
+            "name": "segmento_key",
+            "dataType": "int64",
+            "sourceColumn": "segmento_key",
+            "description": "Clave sustituta; -1 = desconocido.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "segment",
+            "dataType": "string",
+            "sourceColumn": "segment",
+            "description": "Clave de negocio del segmento.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "segmento_es",
+            "dataType": "string",
+            "sourceColumn": "segmento_es",
+            "description": "Nombre del segmento en español.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_segmento",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"dim_segmento\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"segmento_key\", \"segment\", \"segmento_es\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "dim_segmento_rfm",
+        "description": "Segmentos de clientes descubiertos por K-Means sobre RFM, con su acción recomendada. Grano: un cluster.",
+        "columns": [
+          {
+            "name": "segmento_rfm_key",
+            "dataType": "int64",
+            "sourceColumn": "segmento_rfm_key",
+            "description": "Clave sustituta; -1 = sin segmento.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "cluster_id",
+            "dataType": "int64",
+            "sourceColumn": "cluster_id",
+            "description": "Número de cluster de K-Means.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "nombre_segmento",
+            "dataType": "string",
+            "sourceColumn": "nombre_segmento",
+            "description": "Nombre de negocio del segmento.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "descripcion",
+            "dataType": "string",
+            "sourceColumn": "descripcion",
+            "description": "Perfil RFM del segmento.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "accion_recomendada",
+            "dataType": "string",
+            "sourceColumn": "accion_recomendada",
+            "description": "Acción comercial recomendada para el segmento.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_segmento_rfm",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"dim_segmento_rfm\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"segmento_rfm_key\", \"cluster_id\", \"nombre_segmento\", \"descripcion\", \"accion_recomendada\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "dim_tramo_descuento",
+        "description": "Dimensión de bandas de la política de descuentos. Grano: un tramo. SCD Tipo 1.",
+        "columns": [
+          {
+            "name": "tramo_descuento_key",
+            "dataType": "int64",
+            "sourceColumn": "tramo_descuento_key",
+            "description": "Clave sustituta; -1 = desconocido.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "codigo_tramo",
+            "dataType": "string",
+            "sourceColumn": "codigo_tramo",
+            "description": "Clave de negocio del tramo (T0..T4).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "sortByColumn": "orden"
+          },
+          {
+            "name": "tramo",
+            "dataType": "string",
+            "sourceColumn": "tramo",
+            "description": "Descripción del tramo.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "sortByColumn": "orden"
+          },
+          {
+            "name": "limite_inferior",
+            "dataType": "double",
+            "sourceColumn": "limite_inferior",
+            "description": "Límite inferior del descuento (excluyente, salvo T0).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "limite_superior",
+            "dataType": "double",
+            "sourceColumn": "limite_superior",
+            "description": "Límite superior del descuento (incluyente).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "orden",
+            "dataType": "int64",
+            "sourceColumn": "orden",
+            "description": "Orden de presentación.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_tramo_descuento",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"dim_tramo_descuento\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"tramo_descuento_key\", \"codigo_tramo\", \"tramo\", \"limite_inferior\", \"limite_superior\", \"orden\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "fact_devoluciones",
+        "description": "Hecho transaccional de devoluciones. Grano: un pedido devuelto en una región (order_id + region).",
+        "columns": [
+          {
+            "name": "devolucion_key",
+            "dataType": "int64",
+            "sourceColumn": "devolucion_key",
+            "description": "Clave sustituta del hecho.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "description": "Dimensión degenerada: pedido devuelto.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "description": "Región donde se registró la devolución.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "fecha_pedido_key",
+            "dataType": "int64",
+            "sourceColumn": "fecha_pedido_key",
+            "description": "FK a dim_fecha (fecha del pedido).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "cliente_key",
+            "dataType": "int64",
+            "sourceColumn": "cliente_key",
+            "description": "FK a dim_cliente.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "geografia_key",
+            "dataType": "int64",
+            "sourceColumn": "geografia_key",
+            "description": "FK a dim_geografia.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "responsable_key",
+            "dataType": "int64",
+            "sourceColumn": "responsable_key",
+            "description": "FK a dim_responsable (gerente que responde por la región).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "lineas_devueltas",
+            "dataType": "int64",
+            "sourceColumn": "lineas_devueltas",
+            "description": "Líneas del pedido devuelto.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "unidades_devueltas",
+            "dataType": "int64",
+            "sourceColumn": "unidades_devueltas",
+            "description": "Unidades devueltas.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "monto_devuelto",
+            "dataType": "double",
+            "sourceColumn": "monto_devuelto",
+            "description": "Venta revertida en USD.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "ganancia_revertida",
+            "dataType": "double",
+            "sourceColumn": "ganancia_revertida",
+            "description": "Ganancia que se pierde por la devolución.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "costo_envio_perdido",
+            "dataType": "double",
+            "sourceColumn": "costo_envio_perdido",
+            "description": "Costo de envío no recuperable.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "descuento_promedio",
+            "dataType": "double",
+            "sourceColumn": "descuento_promedio",
+            "description": "Descuento promedio del pedido devuelto.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_devoluciones",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"fact_devoluciones\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"devolucion_key\", \"order_id\", \"region\", \"fecha_pedido_key\", \"cliente_key\", \"geografia_key\", \"responsable_key\", \"lineas_devueltas\", \"unidades_devueltas\", \"monto_devuelto\", \"ganancia_revertida\", \"costo_envio_perdido\", \"descuento_promedio\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Monto devuelto",
+            "expression": [
+              "SUM ( fact_devoluciones[monto_devuelto] )"
+            ],
+            "formatString": "\\$#,0;-\\$#,0;\\$#,0",
+            "displayFolder": "D4 Devoluciones",
+            "description": "Monto de venta de los pedidos devueltos."
+          },
+          {
+            "name": "Pedidos devueltos",
+            "expression": [
+              "DISTINCTCOUNT ( fact_devoluciones[order_id] )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "D4 Devoluciones",
+            "description": "Pedidos distintos con devolución."
+          },
+          {
+            "name": "Ganancia revertida",
+            "expression": [
+              "SUM ( fact_devoluciones[ganancia_revertida] )"
+            ],
+            "formatString": "\\$#,0;-\\$#,0;\\$#,0",
+            "displayFolder": "D4 Devoluciones",
+            "description": "Ganancia que se pierde por las devoluciones."
+          },
+          {
+            "name": "Tasa de devolución %",
+            "expression": [
+              "DIVIDE ( [Monto devuelto], [Ventas] )"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "D4 Devoluciones",
+            "description": "KPI D4: monto devuelto / ventas."
+          },
+          {
+            "name": "Tasa de pedidos devueltos %",
+            "expression": [
+              "DIVIDE ( [Pedidos devueltos], [Pedidos] )"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "D4 Devoluciones",
+            "description": "Pedidos devueltos / pedidos."
+          }
+        ]
+      },
+      {
+        "name": "fact_envios",
+        "description": "Hecho transaccional de logística. Grano: un pedido despachado en una región (order_id + region).",
+        "columns": [
+          {
+            "name": "envio_key",
+            "dataType": "int64",
+            "sourceColumn": "envio_key",
+            "description": "Clave sustituta del hecho.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "description": "Dimensión degenerada: pedido.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "description": "Región del despacho.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "fecha_pedido_key",
+            "dataType": "int64",
+            "sourceColumn": "fecha_pedido_key",
+            "description": "FK a dim_fecha (fecha de pedido).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "fecha_envio_key",
+            "dataType": "int64",
+            "sourceColumn": "fecha_envio_key",
+            "description": "FK a dim_fecha (fecha de envío).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "cliente_key",
+            "dataType": "int64",
+            "sourceColumn": "cliente_key",
+            "description": "FK a dim_cliente.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "geografia_key",
+            "dataType": "int64",
+            "sourceColumn": "geografia_key",
+            "description": "FK a dim_geografia.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "modo_envio_key",
+            "dataType": "int64",
+            "sourceColumn": "modo_envio_key",
+            "description": "FK a dim_modo_envio.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "prioridad_key",
+            "dataType": "int64",
+            "sourceColumn": "prioridad_key",
+            "description": "FK a dim_prioridad.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "lineas_pedido",
+            "dataType": "int64",
+            "sourceColumn": "lineas_pedido",
+            "description": "Líneas del pedido.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "total_unidades",
+            "dataType": "int64",
+            "sourceColumn": "total_unidades",
+            "description": "Unidades del pedido.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "ventas_pedido",
+            "dataType": "double",
+            "sourceColumn": "ventas_pedido",
+            "description": "Venta total del pedido en USD.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "costo_envio_total",
+            "dataType": "double",
+            "sourceColumn": "costo_envio_total",
+            "description": "Costo de envío total del pedido en USD.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "ratio_envio_venta_pct",
+            "dataType": "double",
+            "sourceColumn": "ratio_envio_venta_pct",
+            "description": "Costo de envío / venta x 100.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "dias_envio",
+            "dataType": "int64",
+            "sourceColumn": "dias_envio",
+            "description": "Días entre pedido y envío.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "sla_dias_objetivo",
+            "dataType": "int64",
+            "sourceColumn": "sla_dias_objetivo",
+            "description": "SLA objetivo del modo de envío (días).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "sla_cumplido",
+            "dataType": "boolean",
+            "sourceColumn": "sla_cumplido",
+            "description": "1 si dias_envio <= sla_dias_objetivo.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "es_devuelto",
+            "dataType": "boolean",
+            "sourceColumn": "es_devuelto",
+            "description": "1 si el pedido fue devuelto.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_envios",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"fact_envios\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"envio_key\", \"order_id\", \"region\", \"fecha_pedido_key\", \"fecha_envio_key\", \"cliente_key\", \"geografia_key\", \"modo_envio_key\", \"prioridad_key\", \"lineas_pedido\", \"total_unidades\", \"ventas_pedido\", \"costo_envio_total\", \"ratio_envio_venta_pct\", \"dias_envio\", \"sla_dias_objetivo\", \"sla_cumplido\", \"es_devuelto\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Envíos",
+            "expression": [
+              "COUNTROWS ( fact_envios )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "D5 Logística",
+            "description": "Envíos (pedido x región)."
+          },
+          {
+            "name": "Envíos a tiempo",
+            "expression": [
+              "CALCULATE ( COUNTROWS ( fact_envios ), fact_envios[sla_cumplido] = TRUE () )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "D5 Logística",
+            "description": "Envíos con días de envío <= SLA del modo de envío."
+          },
+          {
+            "name": "Cumplimiento SLA %",
+            "expression": [
+              "DIVIDE ( [Envíos a tiempo], [Envíos] )"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "D5 Logística",
+            "description": "KPI D5: envíos a tiempo / envíos."
+          },
+          {
+            "name": "Días de envío promedio",
+            "expression": [
+              "AVERAGE ( fact_envios[dias_envio] )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "D5 Logística",
+            "description": "Días promedio entre pedido y envío."
+          },
+          {
+            "name": "Costo de envío total",
+            "expression": [
+              "SUM ( fact_envios[costo_envio_total] )"
+            ],
+            "formatString": "\\$#,0;-\\$#,0;\\$#,0",
+            "displayFolder": "D5 Logística",
+            "description": "Costo de envío (USD)."
+          },
+          {
+            "name": "Costo envío / venta %",
+            "expression": [
+              "DIVIDE ( [Costo de envío total], SUM ( fact_envios[ventas_pedido] ) )"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "D5 Logística",
+            "description": "Costo de envío / venta del pedido."
+          }
+        ]
+      },
+      {
+        "name": "fact_evaluacion_modelo",
+        "description": "Métricas de evaluación de cada modelo de minería. Grano: modelo x métrica x conjunto.",
+        "columns": [
+          {
+            "name": "evaluacion_key",
+            "dataType": "int64",
+            "sourceColumn": "evaluacion_key",
+            "description": "Clave sustituta del hecho.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "modelo_key",
+            "dataType": "int64",
+            "sourceColumn": "modelo_key",
+            "description": "FK a dim_modelo_ml.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "metrica",
+            "dataType": "string",
+            "sourceColumn": "metrica",
+            "description": "Nombre de la métrica (MAE, RMSE, MAPE, F1, silueta...).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "conjunto",
+            "dataType": "string",
+            "sourceColumn": "conjunto",
+            "description": "Conjunto de datos donde se midió.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "dataType": "double",
+            "sourceColumn": "valor",
+            "description": "Valor de la métrica.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "fecha_ejecucion",
+            "dataType": "dateTime",
+            "sourceColumn": "fecha_ejecucion",
+            "description": "Fecha en que se ejecutó el notebook.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "dd/mm/yyyy"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_evaluacion_modelo",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"fact_evaluacion_modelo\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"evaluacion_key\", \"modelo_key\", \"metrica\", \"conjunto\", \"valor\", \"fecha_ejecucion\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Valor de la métrica",
+            "expression": [
+              "SUM ( fact_evaluacion_modelo[valor] )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "Modelos",
+            "description": "Valor de la métrica de evaluación."
+          },
+          {
+            "name": "F1 del árbol (prueba)",
+            "expression": [
+              "CALCULATE ( [Valor de la métrica], dim_modelo_ml[codigo_modelo] = \"ARBOL_PERDIDA\", fact_evaluacion_modelo[metrica] = \"F1\", fact_evaluacion_modelo[conjunto] = \"Prueba\" )"
+            ],
+            "formatString": "0.000",
+            "displayFolder": "Modelos",
+            "description": "F1 del árbol de decisión en 2015."
+          },
+          {
+            "name": "AUC del árbol (prueba)",
+            "expression": [
+              "CALCULATE ( [Valor de la métrica], dim_modelo_ml[codigo_modelo] = \"ARBOL_PERDIDA\", fact_evaluacion_modelo[metrica] = \"ROC_AUC\", fact_evaluacion_modelo[conjunto] = \"Prueba\" )"
+            ],
+            "formatString": "0.000",
+            "displayFolder": "Modelos",
+            "description": "Área bajo la curva ROC del árbol en 2015."
+          },
+          {
+            "name": "Silueta K-Means",
+            "expression": [
+              "CALCULATE ( [Valor de la métrica], dim_modelo_ml[codigo_modelo] = \"KMEANS_RFM\", fact_evaluacion_modelo[metrica] = \"Silueta\" )"
+            ],
+            "formatString": "0.000",
+            "displayFolder": "Modelos",
+            "description": "Coeficiente de silueta (k = 4)."
+          },
+          {
+            "name": "Davies-Bouldin K-Means",
+            "expression": [
+              "CALCULATE ( [Valor de la métrica], dim_modelo_ml[codigo_modelo] = \"KMEANS_RFM\", fact_evaluacion_modelo[metrica] = \"Davies_Bouldin\" )"
+            ],
+            "formatString": "0.000",
+            "displayFolder": "Modelos",
+            "description": "Índice de Davies-Bouldin (menor es mejor)."
+          },
+          {
+            "name": "Varianza explicada 3 CP %",
+            "expression": [
+              "DIVIDE ( CALCULATE ( [Valor de la métrica], dim_modelo_ml[codigo_modelo] = \"PCA_PAISES\", fact_evaluacion_modelo[metrica] = \"Varianza_acumulada_3PC_%\" ), 100 )"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "Modelos",
+            "description": "Varianza acumulada de los 3 componentes principales."
+          }
+        ]
+      },
+      {
+        "name": "fact_pca_paises",
+        "description": "Coordenadas de cada país en los componentes principales (PCA). Grano: país x modelo.",
+        "columns": [
+          {
+            "name": "pca_pais_key",
+            "dataType": "int64",
+            "sourceColumn": "pca_pais_key",
+            "description": "Clave sustituta del hecho.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "pais_key",
+            "dataType": "int64",
+            "sourceColumn": "pais_key",
+            "description": "FK a dim_pais.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "modelo_key",
+            "dataType": "int64",
+            "sourceColumn": "modelo_key",
+            "description": "FK a dim_modelo_ml.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "pc1",
+            "dataType": "double",
+            "sourceColumn": "pc1",
+            "description": "Coordenada en el componente principal 1.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "pc2",
+            "dataType": "double",
+            "sourceColumn": "pc2",
+            "description": "Coordenada en el componente principal 2.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "pc3",
+            "dataType": "double",
+            "sourceColumn": "pc3",
+            "description": "Coordenada en el componente principal 3.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "perfil_pais",
+            "dataType": "string",
+            "sourceColumn": "perfil_pais",
+            "description": "Perfil del país según el cuadrante PC1/PC2.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "ventas_totales",
+            "dataType": "double",
+            "sourceColumn": "ventas_totales",
+            "description": "Ventas totales del país en USD.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "margen_pct",
+            "dataType": "double",
+            "sourceColumn": "margen_pct",
+            "description": "Margen del país en %.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "fecha_ejecucion",
+            "dataType": "dateTime",
+            "sourceColumn": "fecha_ejecucion",
+            "description": "Fecha en que se ejecutó el notebook.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "dd/mm/yyyy"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_pca_paises",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"fact_pca_paises\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"pca_pais_key\", \"pais_key\", \"modelo_key\", \"pc1\", \"pc2\", \"pc3\", \"perfil_pais\", \"ventas_totales\", \"margen_pct\", \"fecha_ejecucion\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Países analizados",
+            "expression": [
+              "COUNTROWS ( fact_pca_paises )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "D6 Países",
+            "description": "Países proyectados en el PCA."
+          },
+          {
+            "name": "Eje escala (PC2)",
+            "expression": [
+              "CALCULATE ( SUM ( fact_pca_paises[pc2] ), KEEPFILTERS ( NOT CONTAINSSTRING ( fact_pca_paises[perfil_pais], \"Muestra insuficiente\" ) ) )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "D6 Países",
+            "description": "Coordenada en el eje de escala del mercado (ventas y pedidos)."
+          },
+          {
+            "name": "Eje rentabilidad (PC1)",
+            "expression": [
+              "CALCULATE ( SUM ( fact_pca_paises[pc1] ), KEEPFILTERS ( NOT CONTAINSSTRING ( fact_pca_paises[perfil_pais], \"Muestra insuficiente\" ) ) )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "D6 Países",
+            "description": "Coordenada en el eje rentabilidad vs. descuento (positivo = rentable)."
+          },
+          {
+            "name": "Ventas del país",
+            "expression": [
+              "SUM ( fact_pca_paises[ventas_totales] )"
+            ],
+            "formatString": "\\$#,0;-\\$#,0;\\$#,0",
+            "displayFolder": "D6 Países",
+            "description": "Ventas históricas del país."
+          },
+          {
+            "name": "Margen del país %",
+            "expression": [
+              "DIVIDE ( SUMX ( fact_pca_paises, fact_pca_paises[ventas_totales] * fact_pca_paises[margen_pct] / 100 ), SUM ( fact_pca_paises[ventas_totales] ) )"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "D6 Países",
+            "description": "KPI D6: ganancia / ventas del país (ponderado por ventas si hay varios países)."
+          }
+        ]
+      },
+      {
+        "name": "fact_pronostico_ventas",
+        "description": "Resultados de pronóstico (Prophet, ARIMA y referencia). Grano: mes x modelo.",
+        "columns": [
+          {
+            "name": "pronostico_key",
+            "dataType": "int64",
+            "sourceColumn": "pronostico_key",
+            "description": "Clave sustituta del hecho.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "fecha_mes_key",
+            "dataType": "int64",
+            "sourceColumn": "fecha_mes_key",
+            "description": "FK a dim_fecha (primer día del mes pronosticado).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "modelo_key",
+            "dataType": "int64",
+            "sourceColumn": "modelo_key",
+            "description": "FK a dim_modelo_ml.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "tipo_periodo",
+            "dataType": "string",
+            "sourceColumn": "tipo_periodo",
+            "description": "Entrenamiento, Prueba (evaluación) o Futuro.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "venta_real",
+            "dataType": "double",
+            "sourceColumn": "venta_real",
+            "description": "Venta real del mes (NULL en meses futuros).",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "venta_pronosticada",
+            "dataType": "double",
+            "sourceColumn": "venta_pronosticada",
+            "description": "Venta estimada por el modelo.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "limite_inferior",
+            "dataType": "double",
+            "sourceColumn": "limite_inferior",
+            "description": "Límite inferior del intervalo de predicción del 95 %.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "limite_superior",
+            "dataType": "double",
+            "sourceColumn": "limite_superior",
+            "description": "Límite superior del intervalo de predicción del 95 %.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "error_absoluto",
+            "dataType": "double",
+            "sourceColumn": "error_absoluto",
+            "description": "|real - pronóstico| cuando hay valor real.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "fecha_ejecucion",
+            "dataType": "dateTime",
+            "sourceColumn": "fecha_ejecucion",
+            "description": "Fecha en que se ejecutó el notebook.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "dd/mm/yyyy"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_pronostico_ventas",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"fact_pronostico_ventas\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"pronostico_key\", \"fecha_mes_key\", \"modelo_key\", \"tipo_periodo\", \"venta_real\", \"venta_pronosticada\", \"limite_inferior\", \"limite_superior\", \"error_absoluto\", \"fecha_ejecucion\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Pronóstico",
+            "expression": [
+              "VAR elegido =",
+              "    CALCULATE (",
+              "        SUM ( fact_pronostico_ventas[venta_pronosticada] ),",
+              "        dim_modelo_ml[es_modelo_elegido] = TRUE (),",
+              "        dim_modelo_ml[decision_id] = \"D1\"",
+              "    )",
+              "RETURN",
+              "    IF (",
+              "        HASONEVALUE ( dim_modelo_ml[modelo_key] ),",
+              "        SUM ( fact_pronostico_ventas[venta_pronosticada] ),",
+              "        elegido",
+              "    )"
+            ],
+            "formatString": "\\$#,0;-\\$#,0;\\$#,0",
+            "displayFolder": "D1 Pronóstico",
+            "description": "Pronóstico del modelo seleccionado; si no hay selección, el del modelo elegido (menor MAPE)."
+          },
+          {
+            "name": "Límite inferior IC95",
+            "expression": [
+              "VAR elegido =",
+              "    CALCULATE (",
+              "        SUM ( fact_pronostico_ventas[limite_inferior] ),",
+              "        dim_modelo_ml[es_modelo_elegido] = TRUE (),",
+              "        dim_modelo_ml[decision_id] = \"D1\"",
+              "    )",
+              "RETURN",
+              "    IF ( HASONEVALUE ( dim_modelo_ml[modelo_key] ), SUM ( fact_pronostico_ventas[limite_inferior] ), elegido )"
+            ],
+            "formatString": "\\$#,0;-\\$#,0;\\$#,0",
+            "displayFolder": "D1 Pronóstico",
+            "description": "Límite inferior del intervalo del 95 %."
+          },
+          {
+            "name": "Límite superior IC95",
+            "expression": [
+              "VAR elegido =",
+              "    CALCULATE (",
+              "        SUM ( fact_pronostico_ventas[limite_superior] ),",
+              "        dim_modelo_ml[es_modelo_elegido] = TRUE (),",
+              "        dim_modelo_ml[decision_id] = \"D1\"",
+              "    )",
+              "RETURN",
+              "    IF ( HASONEVALUE ( dim_modelo_ml[modelo_key] ), SUM ( fact_pronostico_ventas[limite_superior] ), elegido )"
+            ],
+            "formatString": "\\$#,0;-\\$#,0;\\$#,0",
+            "displayFolder": "D1 Pronóstico",
+            "description": "Límite superior del intervalo del 95 %."
+          },
+          {
+            "name": "Pronóstico 2016",
+            "expression": [
+              "CALCULATE ( [Pronóstico], fact_pronostico_ventas[tipo_periodo] = \"Futuro\" )"
+            ],
+            "formatString": "\\$#,0;-\\$#,0;\\$#,0",
+            "displayFolder": "D1 Pronóstico",
+            "description": "Venta total pronosticada para 2016."
+          },
+          {
+            "name": "Crecimiento esperado 2016 %",
+            "expression": [
+              "DIVIDE ( [Pronóstico 2016] - [Ventas reales 2015], [Ventas reales 2015] )"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "D1 Pronóstico",
+            "description": "Pronóstico 2016 frente a la venta real de 2015."
+          },
+          {
+            "name": "MAPE prueba %",
+            "expression": [
+              "AVERAGEX (",
+              "    FILTER (",
+              "        fact_pronostico_ventas,",
+              "        fact_pronostico_ventas[tipo_periodo] = \"Prueba\"",
+              "            && NOT ISBLANK ( fact_pronostico_ventas[venta_real] )",
+              "    ),",
+              "    DIVIDE ( fact_pronostico_ventas[error_absoluto], fact_pronostico_ventas[venta_real] )",
+              ")"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "D1 Pronóstico",
+            "description": "KPI D1: promedio de |real - pronóstico| / real en 2015 (prueba)."
+          },
+          {
+            "name": "MAPE del modelo elegido",
+            "expression": [
+              "CALCULATE ( [MAPE prueba %], REMOVEFILTERS ( dim_modelo_ml ), dim_modelo_ml[es_modelo_elegido] = TRUE (), dim_modelo_ml[decision_id] = \"D1\" )"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "D1 Pronóstico",
+            "description": "MAPE en prueba del modelo elegido."
+          },
+          {
+            "name": "Modelo elegido",
+            "expression": [
+              "VAR nombre = CALCULATE ( SELECTEDVALUE ( dim_modelo_ml[nombre_modelo] ), REMOVEFILTERS ( dim_modelo_ml ), dim_modelo_ml[es_modelo_elegido] = TRUE (), dim_modelo_ml[decision_id] = \"D1\" ) RETURN LEFT ( nombre, SEARCH ( \" (\", nombre & \" (\" ) - 1 )"
+            ],
+            "formatString": "",
+            "displayFolder": "D1 Pronóstico",
+            "description": "Modelo con menor MAPE en 2015 (nombre corto)."
+          }
+        ]
+      },
+      {
+        "name": "fact_riesgo_perdida",
+        "description": "Predicción de riesgo de pérdida por línea (árbol de decisión). Grano: línea de pedido x modelo.",
+        "columns": [
+          {
+            "name": "riesgo_key",
+            "dataType": "int64",
+            "sourceColumn": "riesgo_key",
+            "description": "Clave sustituta del hecho.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "row_id",
+            "dataType": "int64",
+            "sourceColumn": "row_id",
+            "description": "Dimensión degenerada: línea de pedido (enlaza con fact_ventas).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "fecha_pedido_key",
+            "dataType": "int64",
+            "sourceColumn": "fecha_pedido_key",
+            "description": "FK a dim_fecha.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "producto_key",
+            "dataType": "int64",
+            "sourceColumn": "producto_key",
+            "description": "FK a dim_producto.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "geografia_key",
+            "dataType": "int64",
+            "sourceColumn": "geografia_key",
+            "description": "FK a dim_geografia.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "tramo_descuento_key",
+            "dataType": "int64",
+            "sourceColumn": "tramo_descuento_key",
+            "description": "FK a dim_tramo_descuento.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "modelo_key",
+            "dataType": "int64",
+            "sourceColumn": "modelo_key",
+            "description": "FK a dim_modelo_ml.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "conjunto",
+            "dataType": "string",
+            "sourceColumn": "conjunto",
+            "description": "Entrenamiento o Prueba (partición temporal).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "perdida_real",
+            "dataType": "boolean",
+            "sourceColumn": "perdida_real",
+            "description": "1 si la línea tuvo pérdida.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "perdida_predicha",
+            "dataType": "boolean",
+            "sourceColumn": "perdida_predicha",
+            "description": "1 si el modelo predice pérdida.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "prob_perdida",
+            "dataType": "double",
+            "sourceColumn": "prob_perdida",
+            "description": "Probabilidad estimada de pérdida (0 a 1).",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "nivel_riesgo",
+            "dataType": "string",
+            "sourceColumn": "nivel_riesgo",
+            "description": "Bajo (<0,3), Medio (0,3-0,6) o Alto (>0,6).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "fecha_ejecucion",
+            "dataType": "dateTime",
+            "sourceColumn": "fecha_ejecucion",
+            "description": "Fecha en que se ejecutó el notebook.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "dd/mm/yyyy"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_riesgo_perdida",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"fact_riesgo_perdida\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"riesgo_key\", \"row_id\", \"fecha_pedido_key\", \"producto_key\", \"geografia_key\", \"tramo_descuento_key\", \"modelo_key\", \"conjunto\", \"perdida_real\", \"perdida_predicha\", \"prob_perdida\", \"nivel_riesgo\", \"fecha_ejecucion\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Líneas evaluadas 2015",
+            "expression": [
+              "CALCULATE ( COUNTROWS ( fact_riesgo_perdida ), fact_riesgo_perdida[conjunto] = \"Prueba\" )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "D3 Descuentos",
+            "description": "Líneas de 2015 clasificadas por el árbol (no vistas en el entrenamiento)."
+          },
+          {
+            "name": "Prob. media de pérdida",
+            "expression": [
+              "CALCULATE ( AVERAGE ( fact_riesgo_perdida[prob_perdida] ), fact_riesgo_perdida[conjunto] = \"Prueba\" )"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "D3 Descuentos",
+            "description": "Probabilidad media de pérdida estimada por el árbol (2015)."
+          },
+          {
+            "name": "Pérdida real 2015 %",
+            "expression": [
+              "DIVIDE ( CALCULATE ( COUNTROWS ( fact_riesgo_perdida ), fact_riesgo_perdida[conjunto] = \"Prueba\", fact_riesgo_perdida[perdida_real] = TRUE () ), [Líneas evaluadas 2015] )"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "D3 Descuentos",
+            "description": "Líneas de 2015 que realmente perdieron dinero."
+          },
+          {
+            "name": "Líneas en riesgo alto",
+            "expression": [
+              "CALCULATE ( [Líneas evaluadas 2015], fact_riesgo_perdida[nivel_riesgo] = \"Alto\" )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "D3 Descuentos",
+            "description": "Líneas de 2015 con riesgo alto según el árbol."
+          },
+          {
+            "name": "Precisión del árbol %",
+            "expression": [
+              "DIVIDE ( CALCULATE ( COUNTROWS ( fact_riesgo_perdida ), fact_riesgo_perdida[conjunto] = \"Prueba\", fact_riesgo_perdida[perdida_real] = TRUE (), fact_riesgo_perdida[perdida_predicha] = TRUE () ), CALCULATE ( COUNTROWS ( fact_riesgo_perdida ), fact_riesgo_perdida[conjunto] = \"Prueba\", fact_riesgo_perdida[perdida_predicha] = TRUE () ) )"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "D3 Descuentos",
+            "description": "De las líneas que el árbol marca como pérdida, cuántas lo fueron."
+          },
+          {
+            "name": "Sensibilidad del árbol %",
+            "expression": [
+              "DIVIDE ( CALCULATE ( COUNTROWS ( fact_riesgo_perdida ), fact_riesgo_perdida[conjunto] = \"Prueba\", fact_riesgo_perdida[perdida_real] = TRUE (), fact_riesgo_perdida[perdida_predicha] = TRUE () ), CALCULATE ( COUNTROWS ( fact_riesgo_perdida ), fact_riesgo_perdida[conjunto] = \"Prueba\", fact_riesgo_perdida[perdida_real] = TRUE () ) )"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "D3 Descuentos",
+            "description": "De las líneas con pérdida real, cuántas detectó el árbol."
+          }
+        ]
+      },
+      {
+        "name": "fact_segmentos_clientes",
+        "description": "Asignación de cada cliente a un segmento RFM (K-Means). Grano: cliente x modelo.",
+        "columns": [
+          {
+            "name": "segmento_cliente_key",
+            "dataType": "int64",
+            "sourceColumn": "segmento_cliente_key",
+            "description": "Clave sustituta del hecho.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "cliente_key",
+            "dataType": "int64",
+            "sourceColumn": "cliente_key",
+            "description": "FK a dim_cliente.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "segmento_rfm_key",
+            "dataType": "int64",
+            "sourceColumn": "segmento_rfm_key",
+            "description": "FK a dim_segmento_rfm.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "modelo_key",
+            "dataType": "int64",
+            "sourceColumn": "modelo_key",
+            "description": "FK a dim_modelo_ml.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "recency_dias",
+            "dataType": "int64",
+            "sourceColumn": "recency_dias",
+            "description": "Días desde la última compra hasta la última fecha del histórico.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "frequency_pedidos",
+            "dataType": "int64",
+            "sourceColumn": "frequency_pedidos",
+            "description": "Pedidos distintos del cliente.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "monetary_ventas",
+            "dataType": "double",
+            "sourceColumn": "monetary_ventas",
+            "description": "Ventas acumuladas del cliente en USD.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "ganancia_total",
+            "dataType": "double",
+            "sourceColumn": "ganancia_total",
+            "description": "Ganancia acumulada del cliente en USD.",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "distancia_centroide",
+            "dataType": "double",
+            "sourceColumn": "distancia_centroide",
+            "description": "Distancia al centroide de su cluster (espacio estandarizado).",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "fecha_ejecucion",
+            "dataType": "dateTime",
+            "sourceColumn": "fecha_ejecucion",
+            "description": "Fecha en que se ejecutó el notebook.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "dd/mm/yyyy"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_segmentos_clientes",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"fact_segmentos_clientes\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"segmento_cliente_key\", \"cliente_key\", \"segmento_rfm_key\", \"modelo_key\", \"recency_dias\", \"frequency_pedidos\", \"monetary_ventas\", \"ganancia_total\", \"distancia_centroide\", \"fecha_ejecucion\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Clientes segmentados",
+            "expression": [
+              "COUNTROWS ( fact_segmentos_clientes )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "D2 Segmentos",
+            "description": "Clientes asignados a un segmento RFM."
+          },
+          {
+            "name": "% de clientes",
+            "expression": [
+              "DIVIDE ( [Clientes segmentados], CALCULATE ( [Clientes segmentados], ALL ( dim_segmento_rfm ) ) )"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "D2 Segmentos",
+            "description": "Participación del segmento en los clientes."
+          },
+          {
+            "name": "Ventas de los clientes",
+            "expression": [
+              "SUM ( fact_segmentos_clientes[monetary_ventas] )"
+            ],
+            "formatString": "\\$#,0;-\\$#,0;\\$#,0",
+            "displayFolder": "D2 Segmentos",
+            "description": "Ventas históricas de los clientes del segmento."
+          },
+          {
+            "name": "% de ventas",
+            "expression": [
+              "DIVIDE ( [Ventas de los clientes], CALCULATE ( [Ventas de los clientes], ALL ( dim_segmento_rfm ) ) )"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "D2 Segmentos",
+            "description": "Participación del segmento en las ventas."
+          },
+          {
+            "name": "Ganancia de los clientes",
+            "expression": [
+              "SUM ( fact_segmentos_clientes[ganancia_total] )"
+            ],
+            "formatString": "\\$#,0;-\\$#,0;\\$#,0",
+            "displayFolder": "D2 Segmentos",
+            "description": "Ganancia histórica de los clientes del segmento."
+          },
+          {
+            "name": "Recencia media (días)",
+            "expression": [
+              "AVERAGE ( fact_segmentos_clientes[recency_dias] )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "D2 Segmentos",
+            "description": "Días promedio desde la última compra."
+          },
+          {
+            "name": "Frecuencia media (pedidos)",
+            "expression": [
+              "AVERAGE ( fact_segmentos_clientes[frequency_pedidos] )"
+            ],
+            "formatString": "#,0.00",
+            "displayFolder": "D2 Segmentos",
+            "description": "Pedidos promedio por cliente."
+          },
+          {
+            "name": "Monto medio por cliente",
+            "expression": [
+              "AVERAGE ( fact_segmentos_clientes[monetary_ventas] )"
+            ],
+            "formatString": "\\$#,0;-\\$#,0;\\$#,0",
+            "displayFolder": "D2 Segmentos",
+            "description": "Venta histórica promedio por cliente."
+          },
+          {
+            "name": "Tasa de recompra %",
+            "expression": [
+              "DIVIDE ( CALCULATE ( COUNTROWS ( fact_segmentos_clientes ), fact_segmentos_clientes[frequency_pedidos] >= 2 ), [Clientes segmentados] )"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "D2 Segmentos",
+            "description": "KPI D2: clientes con 2 o más pedidos / clientes."
+          }
+        ]
+      },
+      {
+        "name": "fact_ventas",
+        "description": "Hecho transaccional de ventas. Grano: una línea de pedido (row_id).",
+        "columns": [
+          {
+            "name": "venta_key",
+            "dataType": "int64",
+            "sourceColumn": "venta_key",
+            "description": "Clave sustituta del hecho.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "row_id",
+            "dataType": "int64",
+            "sourceColumn": "row_id",
+            "description": "Dimensión degenerada: identificador de la línea en la fuente.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "description": "Dimensión degenerada: código del pedido.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "fecha_pedido_key",
+            "dataType": "int64",
+            "sourceColumn": "fecha_pedido_key",
+            "description": "FK a dim_fecha (rol: fecha de pedido).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "fecha_envio_key",
+            "dataType": "int64",
+            "sourceColumn": "fecha_envio_key",
+            "description": "FK a dim_fecha (rol: fecha de envío).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "cliente_key",
+            "dataType": "int64",
+            "sourceColumn": "cliente_key",
+            "description": "FK a dim_cliente.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "producto_key",
+            "dataType": "int64",
+            "sourceColumn": "producto_key",
+            "description": "FK a dim_producto (versión vigente).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "geografia_key",
+            "dataType": "int64",
+            "sourceColumn": "geografia_key",
+            "description": "FK a dim_geografia.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "modo_envio_key",
+            "dataType": "int64",
+            "sourceColumn": "modo_envio_key",
+            "description": "FK a dim_modo_envio.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "prioridad_key",
+            "dataType": "int64",
+            "sourceColumn": "prioridad_key",
+            "description": "FK a dim_prioridad.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "tramo_descuento_key",
+            "dataType": "int64",
+            "sourceColumn": "tramo_descuento_key",
+            "description": "FK a dim_tramo_descuento.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "sales",
+            "dataType": "double",
+            "sourceColumn": "sales",
+            "description": "Venta de la línea en USD (aditiva).",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "quantity",
+            "dataType": "int64",
+            "sourceColumn": "quantity",
+            "description": "Unidades vendidas (aditiva).",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "discount",
+            "dataType": "double",
+            "sourceColumn": "discount",
+            "description": "Descuento aplicado, 0 a 1 (no aditiva: promediar).",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "profit",
+            "dataType": "double",
+            "sourceColumn": "profit",
+            "description": "Ganancia de la línea en USD (aditiva).",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "shipping_cost",
+            "dataType": "double",
+            "sourceColumn": "shipping_cost",
+            "description": "Costo de envío de la línea en USD (aditiva).",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "dias_envio",
+            "dataType": "int64",
+            "sourceColumn": "dias_envio",
+            "description": "Días entre pedido y envío.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "margen_pct",
+            "dataType": "double",
+            "sourceColumn": "margen_pct",
+            "description": "Ganancia / venta x 100 (no aditiva).",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "es_devuelto",
+            "dataType": "boolean",
+            "sourceColumn": "es_devuelto",
+            "description": "1 si el pedido de la línea fue devuelto.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "es_perdida",
+            "dataType": "boolean",
+            "sourceColumn": "es_perdida",
+            "description": "1 si la línea tiene ganancia negativa.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_ventas",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"fact_ventas\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"venta_key\", \"row_id\", \"order_id\", \"fecha_pedido_key\", \"fecha_envio_key\", \"cliente_key\", \"producto_key\", \"geografia_key\", \"modo_envio_key\", \"prioridad_key\", \"tramo_descuento_key\", \"sales\", \"quantity\", \"discount\", \"profit\", \"shipping_cost\", \"dias_envio\", \"margen_pct\", \"es_devuelto\", \"es_perdida\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Ventas",
+            "expression": [
+              "SUM ( fact_ventas[sales] )"
+            ],
+            "formatString": "\\$#,0;-\\$#,0;\\$#,0",
+            "displayFolder": "Ventas",
+            "description": "Suma del monto vendido (USD)."
+          },
+          {
+            "name": "Ganancia",
+            "expression": [
+              "SUM ( fact_ventas[profit] )"
+            ],
+            "formatString": "\\$#,0;-\\$#,0;\\$#,0",
+            "displayFolder": "Ventas",
+            "description": "Suma de la ganancia (USD)."
+          },
+          {
+            "name": "Margen %",
+            "expression": [
+              "DIVIDE ( [Ganancia], [Ventas] )"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "Ventas",
+            "description": "Ganancia / Ventas."
+          },
+          {
+            "name": "Pedidos",
+            "expression": [
+              "DISTINCTCOUNT ( fact_ventas[order_id] )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Ventas",
+            "description": "Pedidos distintos."
+          },
+          {
+            "name": "Clientes activos",
+            "expression": [
+              "DISTINCTCOUNT ( fact_ventas[cliente_key] )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Ventas",
+            "description": "Clientes distintos que compraron en el contexto."
+          },
+          {
+            "name": "Unidades",
+            "expression": [
+              "SUM ( fact_ventas[quantity] )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Ventas",
+            "description": "Unidades vendidas."
+          },
+          {
+            "name": "Ticket medio",
+            "expression": [
+              "DIVIDE ( [Ventas], [Pedidos] )"
+            ],
+            "formatString": "\\$#,0;-\\$#,0;\\$#,0",
+            "displayFolder": "Ventas",
+            "description": "Venta promedio por pedido."
+          },
+          {
+            "name": "Ventas año anterior",
+            "expression": [
+              "CALCULATE ( [Ventas], SAMEPERIODLASTYEAR ( dim_fecha[fecha] ), ALL ( dim_fecha ) )"
+            ],
+            "formatString": "\\$#,0;-\\$#,0;\\$#,0",
+            "displayFolder": "Ventas",
+            "description": "Ventas del mismo período del año anterior (inteligencia de tiempo)."
+          },
+          {
+            "name": "Crecimiento interanual %",
+            "expression": [
+              "DIVIDE ( [Ventas] - [Ventas año anterior], [Ventas año anterior] )"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "Ventas",
+            "description": "Variación de ventas frente al mismo período del año anterior (usar con un año o mes en contexto)."
+          },
+          {
+            "name": "Crecimiento vs. año anterior %",
+            "expression": [
+              "VAR ultimo =",
+              "    MAXX ( FILTER ( VALUES ( dim_fecha[anio] ), NOT ISBLANK ( [Ventas] ) ), dim_fecha[anio] )",
+              "VAR actual = CALCULATE ( [Ventas], dim_fecha[anio] = ultimo )",
+              "VAR anterior = CALCULATE ( [Ventas], dim_fecha[anio] = ultimo - 1 )",
+              "RETURN",
+              "    DIVIDE ( actual - anterior, anterior )"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "Ventas",
+            "description": "Ventas del último año con ventas en el contexto frente al año anterior (sin filtro de año: 2015 vs. 2014)."
+          },
+          {
+            "name": "Ventas acumuladas del año",
+            "expression": [
+              "TOTALYTD ( [Ventas], dim_fecha[fecha], ALL ( dim_fecha ) )"
+            ],
+            "formatString": "\\$#,0;-\\$#,0;\\$#,0",
+            "displayFolder": "Ventas",
+            "description": "Ventas acumuladas desde el 1 de enero."
+          },
+          {
+            "name": "Descuento medio %",
+            "expression": [
+              "AVERAGE ( fact_ventas[discount] )"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "D3 Descuentos",
+            "description": "Descuento promedio por línea de venta."
+          },
+          {
+            "name": "Líneas de venta",
+            "expression": [
+              "COUNTROWS ( fact_ventas )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "D3 Descuentos",
+            "description": "Número de líneas de venta."
+          },
+          {
+            "name": "Líneas con pérdida",
+            "expression": [
+              "CALCULATE ( COUNTROWS ( fact_ventas ), fact_ventas[es_perdida] = TRUE () )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "D3 Descuentos",
+            "description": "Líneas con ganancia negativa."
+          },
+          {
+            "name": "Tasa de pérdida %",
+            "expression": [
+              "DIVIDE ( [Líneas con pérdida] + 0, [Líneas de venta] )"
+            ],
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "D3 Descuentos",
+            "description": "KPI D3: líneas con ganancia < 0 / líneas de venta."
+          },
+          {
+            "name": "Pérdida generada",
+            "expression": [
+              "-CALCULATE ( SUM ( fact_ventas[profit] ), fact_ventas[profit] < 0 )"
+            ],
+            "formatString": "\\$#,0;-\\$#,0;\\$#,0",
+            "displayFolder": "D3 Descuentos",
+            "description": "Monto de ganancia perdido en las líneas con pérdida (positivo)."
+          },
+          {
+            "name": "Ranking de mercado por ventas",
+            "expression": [
+              "IF ( HASONEVALUE ( dim_geografia[market] ) && NOT ISBLANK ( [Ventas] ), RANKX ( ALL ( dim_geografia[market] ), [Ventas] ) )"
+            ],
+            "formatString": "#,0",
+            "displayFolder": "Ventas",
+            "description": "Posición del mercado según ventas."
+          }
+        ]
+      },
+      {
+        "name": "fact_ventas_mensual",
+        "description": "Snapshot periódico agregado. Grano: mes x mercado x subcategoría x segmento.",
+        "columns": [
+          {
+            "name": "ventas_mensual_key",
+            "dataType": "int64",
+            "sourceColumn": "ventas_mensual_key",
+            "description": "Clave sustituta del hecho.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "fecha_mes_key",
+            "dataType": "int64",
+            "sourceColumn": "fecha_mes_key",
+            "description": "FK a dim_fecha (primer día del mes).",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "mercado_key",
+            "dataType": "int64",
+            "sourceColumn": "mercado_key",
+            "description": "FK a dim_mercado.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "categoria_key",
+            "dataType": "int64",
+            "sourceColumn": "categoria_key",
+            "description": "FK a dim_categoria.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "segmento_key",
+            "dataType": "int64",
+            "sourceColumn": "segmento_key",
+            "description": "FK a dim_segmento.",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "lineas_venta",
+            "dataType": "int64",
+            "sourceColumn": "lineas_venta",
+            "description": "Líneas de venta del mes (aditiva).",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "pedidos",
+            "dataType": "int64",
+            "sourceColumn": "pedidos",
+            "description": "Pedidos distintos (no aditiva entre categorías o segmentos).",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "unidades",
+            "dataType": "int64",
+            "sourceColumn": "unidades",
+            "description": "Unidades vendidas (aditiva).",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "ventas",
+            "dataType": "double",
+            "sourceColumn": "ventas",
+            "description": "Ventas en USD (aditiva).",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "ganancia",
+            "dataType": "double",
+            "sourceColumn": "ganancia",
+            "description": "Ganancia en USD (aditiva).",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "costo_envio",
+            "dataType": "double",
+            "sourceColumn": "costo_envio",
+            "description": "Costo de envío en USD (aditiva).",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "descuento_promedio",
+            "dataType": "double",
+            "sourceColumn": "descuento_promedio",
+            "description": "Descuento promedio (no aditiva).",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "lineas_con_perdida",
+            "dataType": "int64",
+            "sourceColumn": "lineas_con_perdida",
+            "description": "Líneas con ganancia negativa (aditiva).",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "lineas_devueltas",
+            "dataType": "int64",
+            "sourceColumn": "lineas_devueltas",
+            "description": "Líneas devueltas (aditiva).",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_ventas_mensual",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Origen = Sql.Database(Servidor, BaseDatos),",
+                "    Tabla = Origen{[Schema = \"gold\", Item = \"fact_ventas_mensual\"]}[Data],",
+                "    Columnas = Table.SelectColumns(Tabla, {\"ventas_mensual_key\", \"fecha_mes_key\", \"mercado_key\", \"categoria_key\", \"segmento_key\", \"lineas_venta\", \"pedidos\", \"unidades\", \"ventas\", \"ganancia\", \"costo_envio\", \"descuento_promedio\", \"lineas_con_perdida\", \"lineas_devueltas\"})",
+                "in",
+                "    Columnas"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Venta real mensual",
+            "expression": [
+              "SUM ( fact_ventas_mensual[ventas] )"
+            ],
+            "formatString": "\\$#,0;-\\$#,0;\\$#,0",
+            "displayFolder": "D1 Pronóstico",
+            "description": "Ventas reales agregadas por mes (serie pronosticada)."
+          },
+          {
+            "name": "Ventas reales 2015",
+            "expression": [
+              "CALCULATE ( [Venta real mensual], dim_fecha[anio] = 2015 )"
+            ],
+            "formatString": "\\$#,0;-\\$#,0;\\$#,0",
+            "displayFolder": "D1 Pronóstico",
+            "description": "Ventas reales del último año completo."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "4e6b3eb0-1885-5d44-9dee-75b57c16d07c",
+        "fromTable": "fact_devoluciones",
+        "fromColumn": "cliente_key",
+        "toTable": "dim_cliente",
+        "toColumn": "cliente_key"
+      },
+      {
+        "name": "12679015-0fbe-5148-a3e6-bb55a960bbc3",
+        "fromTable": "fact_devoluciones",
+        "fromColumn": "fecha_pedido_key",
+        "toTable": "dim_fecha",
+        "toColumn": "fecha_key"
+      },
+      {
+        "name": "5415e6db-d09c-5408-b4ae-7e9c06cb3834",
+        "fromTable": "fact_devoluciones",
+        "fromColumn": "geografia_key",
+        "toTable": "dim_geografia",
+        "toColumn": "geografia_key"
+      },
+      {
+        "name": "bfdc1107-535b-54c1-ac18-a75f46a88f84",
+        "fromTable": "fact_devoluciones",
+        "fromColumn": "responsable_key",
+        "toTable": "dim_responsable",
+        "toColumn": "responsable_key"
+      },
+      {
+        "name": "e95f1248-b41d-50d8-ab2a-80f0cee05c55",
+        "fromTable": "fact_envios",
+        "fromColumn": "cliente_key",
+        "toTable": "dim_cliente",
+        "toColumn": "cliente_key"
+      },
+      {
+        "name": "4ef55e5e-2c3c-596c-92df-e1f7dc130f70",
+        "fromTable": "fact_envios",
+        "fromColumn": "fecha_envio_key",
+        "toTable": "dim_fecha",
+        "toColumn": "fecha_key",
+        "isActive": false
+      },
+      {
+        "name": "06caf4c1-6383-5328-8747-6630f454dd5e",
+        "fromTable": "fact_envios",
+        "fromColumn": "fecha_pedido_key",
+        "toTable": "dim_fecha",
+        "toColumn": "fecha_key"
+      },
+      {
+        "name": "c599978b-23e4-5793-8759-b26222c391c1",
+        "fromTable": "fact_envios",
+        "fromColumn": "geografia_key",
+        "toTable": "dim_geografia",
+        "toColumn": "geografia_key"
+      },
+      {
+        "name": "a97d3e8e-d29c-5af2-8303-0cb535fc83d7",
+        "fromTable": "fact_envios",
+        "fromColumn": "modo_envio_key",
+        "toTable": "dim_modo_envio",
+        "toColumn": "modo_envio_key"
+      },
+      {
+        "name": "8e55167d-c76b-5217-acd3-bfc63738401d",
+        "fromTable": "fact_envios",
+        "fromColumn": "prioridad_key",
+        "toTable": "dim_prioridad",
+        "toColumn": "prioridad_key"
+      },
+      {
+        "name": "a724fbe7-8d0f-5b61-b999-85998595ef6f",
+        "fromTable": "fact_evaluacion_modelo",
+        "fromColumn": "modelo_key",
+        "toTable": "dim_modelo_ml",
+        "toColumn": "modelo_key"
+      },
+      {
+        "name": "62792b68-27bd-580a-96b4-0815efb266df",
+        "fromTable": "fact_pca_paises",
+        "fromColumn": "modelo_key",
+        "toTable": "dim_modelo_ml",
+        "toColumn": "modelo_key"
+      },
+      {
+        "name": "b5bfa2a9-f9ac-5946-b2fc-c116e8f6140f",
+        "fromTable": "fact_pca_paises",
+        "fromColumn": "pais_key",
+        "toTable": "dim_pais",
+        "toColumn": "pais_key"
+      },
+      {
+        "name": "3a9c16f4-5674-5807-b912-107ebb4f5522",
+        "fromTable": "fact_pronostico_ventas",
+        "fromColumn": "fecha_mes_key",
+        "toTable": "dim_fecha",
+        "toColumn": "fecha_key"
+      },
+      {
+        "name": "c2636f60-73df-5f22-b7f0-5db770821d67",
+        "fromTable": "fact_pronostico_ventas",
+        "fromColumn": "modelo_key",
+        "toTable": "dim_modelo_ml",
+        "toColumn": "modelo_key"
+      },
+      {
+        "name": "77f2ecef-0142-55fb-80bc-4cbdd6803588",
+        "fromTable": "fact_riesgo_perdida",
+        "fromColumn": "fecha_pedido_key",
+        "toTable": "dim_fecha",
+        "toColumn": "fecha_key"
+      },
+      {
+        "name": "75d1189c-b21e-5bee-91f5-81b9666f5900",
+        "fromTable": "fact_riesgo_perdida",
+        "fromColumn": "geografia_key",
+        "toTable": "dim_geografia",
+        "toColumn": "geografia_key"
+      },
+      {
+        "name": "c67d4cfa-c707-5632-a508-32da7f45baf0",
+        "fromTable": "fact_riesgo_perdida",
+        "fromColumn": "modelo_key",
+        "toTable": "dim_modelo_ml",
+        "toColumn": "modelo_key"
+      },
+      {
+        "name": "87412fee-f562-587c-97e7-c054898bdc7f",
+        "fromTable": "fact_riesgo_perdida",
+        "fromColumn": "producto_key",
+        "toTable": "dim_producto",
+        "toColumn": "producto_key"
+      },
+      {
+        "name": "20100394-7354-5950-891b-2739b4ed268b",
+        "fromTable": "fact_riesgo_perdida",
+        "fromColumn": "tramo_descuento_key",
+        "toTable": "dim_tramo_descuento",
+        "toColumn": "tramo_descuento_key"
+      },
+      {
+        "name": "aad2557e-b0b1-5567-94b6-bb089d8ef274",
+        "fromTable": "fact_segmentos_clientes",
+        "fromColumn": "cliente_key",
+        "toTable": "dim_cliente",
+        "toColumn": "cliente_key"
+      },
+      {
+        "name": "1ba3f9f0-ccdd-5379-8d75-1e8396963f0b",
+        "fromTable": "fact_segmentos_clientes",
+        "fromColumn": "modelo_key",
+        "toTable": "dim_modelo_ml",
+        "toColumn": "modelo_key"
+      },
+      {
+        "name": "4951def3-f861-525b-8ef5-255ced3bb4f8",
+        "fromTable": "fact_segmentos_clientes",
+        "fromColumn": "segmento_rfm_key",
+        "toTable": "dim_segmento_rfm",
+        "toColumn": "segmento_rfm_key"
+      },
+      {
+        "name": "91b25fde-0128-54aa-af75-70eb753b3cfe",
+        "fromTable": "fact_ventas",
+        "fromColumn": "cliente_key",
+        "toTable": "dim_cliente",
+        "toColumn": "cliente_key"
+      },
+      {
+        "name": "13e3c0fc-b36a-5a49-b6d3-e10abfdbdaea",
+        "fromTable": "fact_ventas",
+        "fromColumn": "fecha_envio_key",
+        "toTable": "dim_fecha",
+        "toColumn": "fecha_key",
+        "isActive": false
+      },
+      {
+        "name": "8f631d4e-4763-5281-be80-4e1044f4728f",
+        "fromTable": "fact_ventas",
+        "fromColumn": "fecha_pedido_key",
+        "toTable": "dim_fecha",
+        "toColumn": "fecha_key"
+      },
+      {
+        "name": "fde99691-452b-5d1b-87df-0994407f5c61",
+        "fromTable": "fact_ventas",
+        "fromColumn": "geografia_key",
+        "toTable": "dim_geografia",
+        "toColumn": "geografia_key"
+      },
+      {
+        "name": "6779cc79-6545-52f9-8c07-cc6a83f02e1d",
+        "fromTable": "fact_ventas",
+        "fromColumn": "modo_envio_key",
+        "toTable": "dim_modo_envio",
+        "toColumn": "modo_envio_key"
+      },
+      {
+        "name": "0f9ec5ed-27a7-587e-8c13-1b65c17a2d3b",
+        "fromTable": "fact_ventas",
+        "fromColumn": "prioridad_key",
+        "toTable": "dim_prioridad",
+        "toColumn": "prioridad_key"
+      },
+      {
+        "name": "2db79cca-2e46-560e-b959-cf3746a79c1d",
+        "fromTable": "fact_ventas",
+        "fromColumn": "producto_key",
+        "toTable": "dim_producto",
+        "toColumn": "producto_key"
+      },
+      {
+        "name": "5c0e1690-382e-5655-aa6a-8660e9396648",
+        "fromTable": "fact_ventas",
+        "fromColumn": "tramo_descuento_key",
+        "toTable": "dim_tramo_descuento",
+        "toColumn": "tramo_descuento_key"
+      },
+      {
+        "name": "e8ae24a0-eb18-501c-8eae-72039e63203b",
+        "fromTable": "fact_ventas_mensual",
+        "fromColumn": "categoria_key",
+        "toTable": "dim_categoria",
+        "toColumn": "categoria_key"
+      },
+      {
+        "name": "569d310a-bfed-5019-876e-998960764aba",
+        "fromTable": "fact_ventas_mensual",
+        "fromColumn": "fecha_mes_key",
+        "toTable": "dim_fecha",
+        "toColumn": "fecha_key"
+      },
+      {
+        "name": "0402e106-a63d-5104-b3bd-c15c28e821cb",
+        "fromTable": "fact_ventas_mensual",
+        "fromColumn": "mercado_key",
+        "toTable": "dim_mercado",
+        "toColumn": "mercado_key"
+      },
+      {
+        "name": "33655da2-11ad-51ab-b26d-76e60a9deff3",
+        "fromTable": "fact_ventas_mensual",
+        "fromColumn": "segmento_key",
+        "toTable": "dim_segmento",
+        "toColumn": "segmento_key"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "Servidor",
+        "kind": "m",
+        "expression": [
+          "\"localhost\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]"
+        ],
+        "description": "Instancia de SQL Server donde está DW_Dinamita.",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ]
+      },
+      {
+        "name": "BaseDatos",
+        "kind": "m",
+        "expression": [
+          "\"DW_Dinamita\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]"
+        ],
+        "description": "Base de datos del data warehouse (solo se leen tablas del esquema gold).",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Servidor\", \"BaseDatos\", \"dim_categoria\", \"dim_cliente\", \"dim_fecha\", \"dim_geografia\", \"dim_mercado\", \"dim_modelo_ml\", \"dim_modo_envio\", \"dim_pais\", \"dim_prioridad\", \"dim_producto\", \"dim_responsable\", \"dim_segmento\", \"dim_segmento_rfm\", \"dim_tramo_descuento\", \"fact_devoluciones\", \"fact_envios\", \"fact_evaluacion_modelo\", \"fact_pca_paises\", \"fact_pronostico_ventas\", \"fact_riesgo_perdida\", \"fact_segmentos_clientes\", \"fact_ventas\", \"fact_ventas_mensual\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

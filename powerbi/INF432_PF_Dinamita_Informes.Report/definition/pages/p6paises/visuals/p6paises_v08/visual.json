@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p6paises_v08",
+  "position": {
+    "x": 650,
+    "y": 460,
+    "z": 8000,
+    "height": 250,
+    "width": 610,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_pais"
+                    }
+                  },
+                  "Property": "country"
+                }
+              },
+              "queryRef": "dim_pais.country"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_pais"
+                    }
+                  },
+                  "Property": "income_level"
+                }
+              },
+              "queryRef": "dim_pais.income_level"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_pca_paises"
+                    }
+                  },
+                  "Property": "perfil_pais"
+                }
+              },
+              "queryRef": "fact_pca_paises.perfil_pais"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_pca_paises"
+                    }
+                  },
+                  "Property": "Ventas del país"
+                }
+              },
+              "queryRef": "fact_pca_paises.Ventas del país"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_pca_paises"
+                    }
+                  },
+                  "Property": "Margen del país %"
+                }
+              },
+              "queryRef": "fact_pca_paises.Margen del país %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_pca_paises"
+                  }
+                },
+                "Property": "Ventas del país"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Países por perfil'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

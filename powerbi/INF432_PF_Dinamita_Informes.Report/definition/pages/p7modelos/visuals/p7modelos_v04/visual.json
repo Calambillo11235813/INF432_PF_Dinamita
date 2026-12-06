@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p7modelos_v04",
+  "position": {
+    "x": 790,
+    "y": 380,
+    "z": 4000,
+    "height": 330,
+    "width": 470,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Cómo leer las métricas · D1 (pronóstico): MAPE y RMSE en 2015, menor es mejor; se elige el modelo con menor MAPE (SARIMA 6,41 % frente a Prophet 13,35 % y la referencia 19,44 %). · D2 (K-Means): silueta y Davies-Bouldin miden qué tan separados están los segmentos; ARI ≈ 1 indica segmentos estables. · D3 (árbol): F1 y AUC en 2015, datos que el modelo no vio; la referencia es la regla «descuento > 20 %» (F1 0,856). · D6 (PCA): varianza explicada por los componentes que cumplen el criterio de Kaiser.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#404040"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

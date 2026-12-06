@@ -1,0 +1,127 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p6paises_v06",
+  "position": {
+    "x": 20,
+    "y": 200,
+    "z": 6000,
+    "height": 510,
+    "width": 620,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_pais"
+                    }
+                  },
+                  "Property": "country"
+                }
+              },
+              "queryRef": "dim_pais.country"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_pca_paises"
+                    }
+                  },
+                  "Property": "perfil_pais"
+                }
+              },
+              "queryRef": "fact_pca_paises.perfil_pais"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_pca_paises"
+                    }
+                  },
+                  "Property": "Eje escala (PC2)"
+                }
+              },
+              "queryRef": "fact_pca_paises.Eje escala (PC2)"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_pca_paises"
+                    }
+                  },
+                  "Property": "Eje rentabilidad (PC1)"
+                }
+              },
+              "queryRef": "fact_pca_paises.Eje rentabilidad (PC1)"
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_pca_paises"
+                    }
+                  },
+                  "Property": "Ventas del país"
+                }
+              },
+              "queryRef": "fact_pca_paises.Ventas del país"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Mapa PCA: escala (X) vs. rentabilidad (Y) · países con 20+ pedidos'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

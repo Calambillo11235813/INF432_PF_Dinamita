@@ -1,0 +1,144 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p7modelos_v02",
+  "position": {
+    "x": 20,
+    "y": 100,
+    "z": 2000,
+    "height": 610,
+    "width": 760,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_modelo_ml"
+                    }
+                  },
+                  "Property": "decision_id"
+                }
+              },
+              "queryRef": "dim_modelo_ml.decision_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_modelo_ml"
+                    }
+                  },
+                  "Property": "nombre_modelo"
+                }
+              },
+              "queryRef": "dim_modelo_ml.nombre_modelo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_evaluacion_modelo"
+                    }
+                  },
+                  "Property": "conjunto"
+                }
+              },
+              "queryRef": "fact_evaluacion_modelo.conjunto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_evaluacion_modelo"
+                    }
+                  },
+                  "Property": "metrica"
+                }
+              },
+              "queryRef": "fact_evaluacion_modelo.metrica"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_evaluacion_modelo"
+                    }
+                  },
+                  "Property": "Valor de la métrica"
+                }
+              },
+              "queryRef": "fact_evaluacion_modelo.Valor de la métrica"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_modelo_ml"
+                  }
+                },
+                "Property": "decision_id"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Métricas por modelo'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

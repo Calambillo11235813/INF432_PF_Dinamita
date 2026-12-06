@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p1pronostico_v08",
+  "position": {
+    "x": 20,
+    "y": 200,
+    "z": 8000,
+    "height": 300,
+    "width": 1240,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_fecha"
+                    }
+                  },
+                  "Property": "inicio_mes"
+                }
+              },
+              "queryRef": "dim_fecha.inicio_mes"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ventas_mensual"
+                    }
+                  },
+                  "Property": "Venta real mensual"
+                }
+              },
+              "queryRef": "fact_ventas_mensual.Venta real mensual"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_pronostico_ventas"
+                    }
+                  },
+                  "Property": "Pronóstico"
+                }
+              },
+              "queryRef": "fact_pronostico_ventas.Pronóstico"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_pronostico_ventas"
+                    }
+                  },
+                  "Property": "Límite inferior IC95"
+                }
+              },
+              "queryRef": "fact_pronostico_ventas.Límite inferior IC95"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_pronostico_ventas"
+                    }
+                  },
+                  "Property": "Límite superior IC95"
+                }
+              },
+              "queryRef": "fact_pronostico_ventas.Límite superior IC95"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Venta real vs. pronóstico (2012-2014 ajuste, 2015 prueba, 2016 futuro) · sin selección = modelo elegido'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

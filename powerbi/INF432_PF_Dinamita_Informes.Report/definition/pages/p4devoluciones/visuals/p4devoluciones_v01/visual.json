@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p4devoluciones_v01",
+  "position": {
+    "x": 20,
+    "y": 46,
+    "z": 1000,
+    "height": 52,
+    "width": 1240,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Decisión D4: ¿en qué regiones actuar para reducir devoluciones? · Decisor: Gerente de Postventa con los responsables regionales · Frecuencia: mensual · KPI: tasa de devolución = monto devuelto / ventas",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#404040"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

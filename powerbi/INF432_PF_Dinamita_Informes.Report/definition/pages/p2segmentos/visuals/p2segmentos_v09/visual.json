@@ -1,0 +1,155 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "p2segmentos_v09",
+  "position": {
+    "x": 20,
+    "y": 460,
+    "z": 9000,
+    "height": 250,
+    "width": 1240,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_segmento_rfm"
+                    }
+                  },
+                  "Property": "nombre_segmento"
+                }
+              },
+              "queryRef": "dim_segmento_rfm.nombre_segmento"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_segmentos_clientes"
+                    }
+                  },
+                  "Property": "Clientes segmentados"
+                }
+              },
+              "queryRef": "fact_segmentos_clientes.Clientes segmentados"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_segmentos_clientes"
+                    }
+                  },
+                  "Property": "Recencia media (días)"
+                }
+              },
+              "queryRef": "fact_segmentos_clientes.Recencia media (días)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_segmentos_clientes"
+                    }
+                  },
+                  "Property": "Frecuencia media (pedidos)"
+                }
+              },
+              "queryRef": "fact_segmentos_clientes.Frecuencia media (pedidos)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_segmentos_clientes"
+                    }
+                  },
+                  "Property": "Monto medio por cliente"
+                }
+              },
+              "queryRef": "fact_segmentos_clientes.Monto medio por cliente"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_segmentos_clientes"
+                    }
+                  },
+                  "Property": "Ganancia de los clientes"
+                }
+              },
+              "queryRef": "fact_segmentos_clientes.Ganancia de los clientes"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_segmento_rfm"
+                    }
+                  },
+                  "Property": "accion_recomendada"
+                }
+              },
+              "queryRef": "dim_segmento_rfm.accion_recomendada"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_segmentos_clientes"
+                  }
+                },
+                "Property": "Ganancia de los clientes"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Acción recomendada por segmento'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
