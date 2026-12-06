@@ -15,7 +15,8 @@ Propósito:   Procedimiento gold.load_gold: carga completa e IDEMPOTENTE de la
           una nueva cuando cambia el nombre, la categoría o la subcategoría).
     - Hechos: recarga completa (TRUNCATE + INSERT) dentro de la transacción,
       resolviendo claves sustitutas con miembro desconocido (-1) si no hay
-      coincidencia.
+      coincidencia. El producto se resuelve con la versión SCD2 vigente en la
+      fecha del pedido (prueba en sql/03_gold/05_prueba_scd2.sql).
     - Todo ocurre en UNA transacción: si algo falla, Oro queda como estaba.
     - Cada tabla registra sus cifras de control en etl.dwh_load_log.
 
@@ -653,7 +654,10 @@ BEGIN
         LEFT JOIN gold.dim_fecha fp      ON fp.fecha_key = CAST(CONVERT(CHAR(8), o.order_date, 112) AS INT)
         LEFT JOIN gold.dim_fecha fe      ON fe.fecha_key = CAST(CONVERT(CHAR(8), o.ship_date, 112) AS INT)
         LEFT JOIN gold.dim_cliente c     ON c.customer_id = o.customer_id
-        LEFT JOIN gold.dim_producto p    ON p.product_id = o.product_id AND p.es_vigente = 1
+        -- SCD Tipo 2: cada venta toma la versión del producto vigente en la fecha del pedido
+        LEFT JOIN gold.dim_producto p    ON p.product_id = o.product_id
+                                        AND o.order_date >= p.fecha_inicio_vigencia
+                                        AND (p.fecha_fin_vigencia IS NULL OR o.order_date <= p.fecha_fin_vigencia)
         LEFT JOIN gold.dim_geografia g
                ON g.market      = COALESCE(o.market,  N'Desconocido')
               AND g.region      = COALESCE(o.region,  N'Desconocido')

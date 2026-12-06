@@ -47,10 +47,10 @@ La dimensión **`dim_geografia`** se conforma a partir de tres fuentes (`orders`
 
 | ID | Decisión | Decisor | Frecuencia | KPI (fórmula) | Pregunta analítica | Datos de la capa Oro | Técnica | Página Power BI |
 | :---: | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
-| **D1** | Cuánto inventario comprar y qué meta mensual de ventas fijar | Gerente de Planificación Comercial | Mensual | **MAPE** = promedio(\|real − pronóstico\| / real) × 100 | ¿Cuánto venderemos cada mes de 2016 y con qué margen de error? | `fact_ventas_mensual`, `vw_serie_ventas_mensual` → `fact_pronostico_ventas`, `fact_evaluacion_modelo` | **Prophet** y **ARIMA** (comparados con una referencia ingenua) + Q1, Q9, Q11 | D1 Pronóstico de ventas |
-| **D2** | Qué campaña de fidelización aplicar a cada tipo de cliente | Gerente de Marketing (CRM) | Trimestral | **Tasa de recompra** = clientes con 2+ pedidos / clientes × 100 | ¿Qué grupos de clientes existen según recencia, frecuencia y monto? | `vw_rfm_clientes` → `fact_segmentos_clientes`, `dim_segmento_rfm` | **K-Means** sobre RFM + Q2, Q10 | D2 Segmentos de clientes |
-| **D3** | Hasta qué descuento aprobar en cada subcategoría | Gerente Comercial | Semanal | **Tasa de pérdida** = líneas con ganancia < 0 / líneas de venta × 100 | ¿Qué líneas de venta terminarán con pérdida y por qué? | `vw_pedidos_rentabilidad`, `dim_tramo_descuento` → `fact_riesgo_perdida` | **Árbol de decisión** + Q3, Q4 | D3 Descuentos y pérdidas |
-| **D4** | En qué regiones actuar para reducir devoluciones | Gerente de Postventa con los responsables regionales | Mensual | **Tasa de devolución** = monto devuelto / ventas × 100 | ¿Qué regiones y responsables concentran las devoluciones? | `fact_devoluciones`, `dim_responsable`, `vw_resumen_devoluciones_region` | SQL OLAP (ROLLUP) + Q5, Q6 | D4 Devoluciones |
+| **D1** | Cuánto inventario comprar y qué meta mensual de ventas fijar | Gerente de Planificación Comercial | Mensual | **MAPE** = promedio(\|real − pronóstico\| / real) × 100 | ¿Cuánto venderemos cada mes de 2016 y con qué margen de error? | `fact_ventas_mensual`, `vw_serie_ventas_mensual` → `fact_pronostico_ventas`, `fact_evaluacion_modelo` | **Prophet** y **ARIMA** (comparados con una referencia ingenua) + Q1, Q2, Q9, Q11 | D1 Pronóstico de ventas |
+| **D2** | Qué campaña de fidelización aplicar a cada tipo de cliente | Gerente de Marketing (CRM) | Trimestral | **Tasa de recompra** = clientes con 2+ pedidos / clientes × 100 | ¿Qué grupos de clientes existen según recencia, frecuencia y monto? | `vw_rfm_clientes` → `fact_segmentos_clientes`, `dim_segmento_rfm` | **K-Means** sobre RFM + Q3, Q10 | D2 Segmentos de clientes |
+| **D3** | Hasta qué descuento aprobar en cada subcategoría | Gerente Comercial | Semanal | **Tasa de pérdida** = líneas con ganancia < 0 / líneas de venta × 100 | ¿Qué líneas de venta terminarán con pérdida y por qué? | `vw_pedidos_rentabilidad`, `dim_tramo_descuento` → `fact_riesgo_perdida` | **Árbol de decisión** + Q4, Q5 | D3 Descuentos y pérdidas |
+| **D4** | En qué regiones actuar para reducir devoluciones | Gerente de Postventa con los responsables regionales | Mensual | **Tasa de devolución** = monto devuelto / ventas × 100 | ¿Qué regiones y responsables concentran las devoluciones? | `fact_devoluciones`, `dim_responsable`, `vw_resumen_devoluciones_region` | SQL OLAP (ROLLUP) + Q6 | D4 Devoluciones |
 | **D5** | Qué modo de envío y prioridad ajustar para cumplir el SLA al menor costo | Jefe de Logística | Semanal | **Cumplimiento SLA** = envíos con días de envío ≤ SLA del modo / envíos × 100 | ¿Dónde se incumple el SLA y cuánto cuesta el envío sobre la venta? | `fact_envios`, `dim_modo_envio`, `dim_prioridad`, `vw_desempeno_logistica_sla` | SQL OLAP (CUBE) + Q7 | D5 Logística y SLA |
 | **D6** | En qué países crecer, mantener o corregir la política de precios | Director Comercial Internacional | Semestral | **Margen por país** = ganancia / ventas × 100 | ¿Qué perfiles de país existen al combinar escala, rentabilidad, descuento y logística? | `vw_perfil_paises_pca`, `dim_pais` → `fact_pca_paises` | **PCA** + Q8 | D6 Perfil de países (PCA) |
 
@@ -124,6 +124,9 @@ PBIR. Se conecta **solo a las 23 tablas del esquema `gold`** (parámetros `Servi
 relaciones del esquema constelación (la fecha de envío queda como relación inactiva) y define **64 medidas DAX
 propias** organizadas por decisión. Tiene **8 páginas**: Resumen ejecutivo, D1 a D6 y Evaluación de modelos; cada
 una indica en su encabezado la decisión que apoya.
+
+El proyecto se genera con `python powerbi/generar_pbip.py` a partir del diccionario de datos de la capa Oro
+(tablas, columnas, descripciones y relaciones leídas de la base), por lo que se puede regenerar tras cambiar el modelo.
 
 **Abrir y actualizar:**
 1. Abrir `powerbi/INF432_PF_Dinamita_Informes.pbip` con Power BI Desktop.
