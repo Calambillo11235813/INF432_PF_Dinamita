@@ -199,7 +199,7 @@ INF432_PF_Dinamita/
 │   ├── 00_base_y_esquemas/         # 01_init_database, 02_tablas_control, 03_procs_control
 │   ├── 01_bronze/                  # 01_tablas_bronze, 02_load_bronze, 03_wb_countries_bronze
 │   ├── 02_silver/                  # 01_tablas_silver, 02_load_silver, 03_verificaciones_etl, 04_wb_countries_silver
-│   ├── 03_gold/                    # 01_tablas_gold, 02_proc_load_gold, 03_vistas_mineria, 04_diccionario_datos
+│   ├── 03_gold/                    # 01_tablas_gold, 02_proc_load_gold, 03_vistas_mineria, 04_diccionario_datos, 05_prueba_scd2
 │   ├── 04_consultas/               # 01_consultas_negocio (11 consultas OLAP / ventana)
 │   ├── ejecutar_todo.sql           # carga completa Bronce → Plata → Oro (modo SQLCMD)
 │   └── ejecutar_todo.ps1           # lanzador de ejecutar_todo.sql con sqlcmd
@@ -213,11 +213,12 @@ INF432_PF_Dinamita/
 │   ├── 05_pca_paises.ipynb
 │   └── figuras/
 ├── powerbi/
+│   ├── generar_pbip.py             # regenera el proyecto PBIP desde el diccionario de Oro
 │   ├── INF432_PF_Dinamita_Informes.pbip (+ .SemanticModel/ y .Report/)
 │   ├── INF432_PF_Dinamita_Informes.pbix
 │   └── INF432_PF_Dinamita_Informes.pdf
 └── docs/
     ├── INF432_PF_Dinamita_Informe.docx / .pdf
-    ├── INF432_PF_Dinamita_Bitacora_ETL.pdf
+    ├── INF432_PF_Dinamita_Bitacora_ETL.pdf (+ .docx editable)
     └── INF432_PF_Dinamita_Diapositivas.pptx / .pdf
 ```
