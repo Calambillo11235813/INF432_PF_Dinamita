@@ -21,34 +21,35 @@ GO
 
 PRINT '===============================================================================';
 PRINT 'INICIANDO RECONSTRUCCION COMPLETA DE DW_Dinamita';
+PRINT 'Ruta del repositorio: $(repo_root)';
 PRINT '===============================================================================';
 GO
 
 -- 1. Base de datos, esquemas y tablas de control ETL
 PRINT '>> [1/6] Creando base de datos, esquemas y tablas de control...';
-:r "$(repo_root)\sql\00_base_y_esquemas\01_init_database.sql"
-:r "$(repo_root)\sql\00_base_y_esquemas\02_tablas_control.sql"
+:r $(repo_root)\sql\00_base_y_esquemas\01_init_database.sql
+:r $(repo_root)\sql\00_base_y_esquemas\02_tablas_control.sql
 GO
 
 -- 2. Capa Bronce: DDL y procedimientos (3 CSV Global Superstore + 1 JSON Banco Mundial)
 PRINT '>> [2/6] Creando objetos de Capa Bronce...';
-:r "$(repo_root)\sql\01_bronze\01_tablas_bronze.sql"
-:r "$(repo_root)\sql\01_bronze\02_load_bronze.sql"
-:r "$(repo_root)\sql\01_bronze\03_wb_countries_bronze.sql"
+:r $(repo_root)\sql\01_bronze\01_tablas_bronze.sql
+:r $(repo_root)\sql\01_bronze\02_load_bronze.sql
+:r $(repo_root)\sql\01_bronze\03_wb_countries_bronze.sql
 GO
 
 -- 3. Capa Plata: DDL y procedimientos
 PRINT '>> [3/6] Creando objetos de Capa Plata...';
-:r "$(repo_root)\sql\02_silver\01_tablas_silver.sql"
-:r "$(repo_root)\sql\02_silver\02_load_silver.sql"
-:r "$(repo_root)\sql\02_silver\04_wb_countries_silver.sql"
+:r $(repo_root)\sql\02_silver\01_tablas_silver.sql
+:r $(repo_root)\sql\02_silver\02_load_silver.sql
+:r $(repo_root)\sql\02_silver\04_wb_countries_silver.sql
 GO
 
 -- 4. Capa Oro: Modelo dimensional (constelación: 4 dimensiones + 3 hechos), SP y vistas
 PRINT '>> [4/6] Creando objetos de Capa Oro y vistas analíticas...';
-:r "$(repo_root)\sql\03_gold\01_tablas_gold.sql"
-:r "$(repo_root)\sql\03_gold\02_proc_load_gold.sql"
-:r "$(repo_root)\sql\03_gold\03_vistas_mineria.sql"
+:r $(repo_root)\sql\03_gold\01_tablas_gold.sql
+:r $(repo_root)\sql\03_gold\02_proc_load_gold.sql
+:r $(repo_root)\sql\03_gold\03_vistas_mineria.sql
 GO
 
 -- 5. Ejecución completa del pipeline ETL (Bronce -> Plata -> Oro)
