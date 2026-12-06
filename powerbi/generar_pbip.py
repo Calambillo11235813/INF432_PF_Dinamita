@@ -11,7 +11,7 @@ import pandas as pd
 import sqlalchemy as sa
 
 REPO = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
-NOMBRE = sys.argv[2] if len(sys.argv) > 2 else "INF432_PF_Dinamita_Informes"
+NOMBRE = sys.argv[2] if len(sys.argv) > 2 else "INF432_PF_G05_Informes"
 TEMA = "CY24SU10"
 if len(sys.argv) > 3:
     TEMA_ORIGEN = Path(sys.argv[3])

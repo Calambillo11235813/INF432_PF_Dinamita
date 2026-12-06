@@ -10,7 +10,7 @@ Propósito:   Procedimientos del esquema etl:
                                    Oro como UNA ejecución identificada en
                                    etl.dwh_ejecucion (cada procedimiento de capa
                                    sigue siendo independiente y re-ejecutable).
-Uso:         EXEC etl.cargar_todo @ruta_raw = N'C:\...\INF432_PF_Dinamita\data\raw';
+Uso:         EXEC etl.cargar_todo @ruta_raw = N'C:\...\INF432_PF_G05\data\raw';
 Nota:        Los procedimientos de capa (bronze.*, silver.*, gold.*) se crean en
              scripts posteriores; SQL Server resuelve los nombres al ejecutar.
 ===============================================================================

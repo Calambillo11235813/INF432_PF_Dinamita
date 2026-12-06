@@ -27,7 +27,7 @@ Orden de ejecución:
 */
 
 :on error exit
-:setvar repo_root "C:\ruta\al\repositorio\INF432_PF_Dinamita"
+:setvar repo_root "C:\ruta\al\repositorio\INF432_PF_G05"
 
 USE master;
 GO

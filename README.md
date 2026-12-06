@@ -1,8 +1,9 @@
-# INF432 — Proyecto Final: Sistema de Soporte a la Decisión (Grupo Dinamita)
+# INF432 — Proyecto Final: Sistema de Soporte a la Decisión (Grupo 05 · Dinamita)
 
 **Universidad Autónoma «Gabriel René Moreno» (UAGRM)**  
 Facultad de Ingeniería en Ciencias de la Computación y Telecomunicaciones  
 **Asignatura:** INF432 — Sistemas para el Soporte a la Toma de Decisiones  
+**Docente:** Abuawad Lorite Oscar Javier · **Gestión:** II/2026 · **Fecha de entrega:** 07/12/2026  
 **Base de datos:** `DW_Dinamita` (SQL Server 2019 o superior; probado en SQL Server 2025)
 
 > Del dato operacional a la decisión: data warehouse en SQL Server con capas Bronce, Plata y Oro, pronóstico con
@@ -119,7 +120,7 @@ semilla fija (`SEMILLA = 42`) y rutas relativas, y guardan sus resultados de vue
 
 ## Informes de Power BI (`powerbi/`)
 
-Proyecto **PBIP** (`INF432_PF_Dinamita_Informes.pbip`) con el modelo semántico en `model.bim` y el informe en formato
+Proyecto **PBIP** (`INF432_PF_G05_Informes.pbip`) con el modelo semántico en `model.bim` y el informe en formato
 PBIR. Se conecta **solo a las 23 tablas del esquema `gold`** (parámetros `Servidor` y `BaseDatos`), replica las 35
 relaciones del esquema constelación (la fecha de envío queda como relación inactiva) y define **64 medidas DAX
 propias** organizadas por decisión. Tiene **8 páginas**: Resumen ejecutivo, D1 a D6 y Evaluación de modelos; cada
@@ -129,13 +130,13 @@ El proyecto se genera con `python powerbi/generar_pbip.py` a partir del dicciona
 (tablas, columnas, descripciones y relaciones leídas de la base), por lo que se puede regenerar tras cambiar el modelo.
 
 **Abrir y actualizar:**
-1. Abrir `powerbi/INF432_PF_Dinamita_Informes.pbip` con Power BI Desktop.
+1. Abrir `powerbi/INF432_PF_G05_Informes.pbip` con Power BI Desktop.
 2. Si la base no está en `localhost`: *Transformar datos → Editar parámetros* → `Servidor` / `BaseDatos`.
 3. Pulsar **Actualizar ahora** en las barras amarillas (primero relaciones, luego datos). La primera vez pide
    credenciales: *Windows → Usar mis credenciales actuales → Conectar*; si avisa de cifrado (certificado autofirmado
    del servidor local), *Aceptar*.
-4. *Archivo → Guardar como* → `INF432_PF_Dinamita_Informes.pbix`, y *Archivo → Exportar → Exportar a PDF* →
-   `INF432_PF_Dinamita_Informes.pdf`.
+4. *Archivo → Guardar como* → `INF432_PF_G05_Informes.pbix`, y *Archivo → Exportar → Exportar a PDF* →
+   `INF432_PF_G05_Informes.pdf`.
 
 ---
 
@@ -189,7 +190,7 @@ Variables de entorno opcionales: `DW_SERVIDOR` (por defecto `localhost`) y `DW_B
 ## Estructura del repositorio
 
 ```text
-INF432_PF_Dinamita/
+INF432_PF_G05/
 ├── README.md
 ├── .gitignore
 ├── data/
@@ -214,11 +215,11 @@ INF432_PF_Dinamita/
 │   └── figuras/
 ├── powerbi/
 │   ├── generar_pbip.py             # regenera el proyecto PBIP desde el diccionario de Oro
-│   ├── INF432_PF_Dinamita_Informes.pbip (+ .SemanticModel/ y .Report/)
-│   ├── INF432_PF_Dinamita_Informes.pbix
-│   └── INF432_PF_Dinamita_Informes.pdf
+│   ├── INF432_PF_G05_Informes.pbip (+ .SemanticModel/ y .Report/)
+│   ├── INF432_PF_G05_Informes.pbix
+│   └── INF432_PF_G05_Informes.pdf
 └── docs/
-    ├── INF432_PF_Dinamita_Informe.docx / .pdf
-    ├── INF432_PF_Dinamita_Bitacora_ETL.pdf (+ .docx editable)
-    └── INF432_PF_Dinamita_Diapositivas.pptx / .pdf
+    ├── INF432_PF_G05_Informe.docx / .pdf
+    ├── INF432_PF_G05_Bitacora_ETL.pdf (+ .docx editable)
+    └── INF432_PF_G05_Diapositivas.pptx / .pdf
 ```
