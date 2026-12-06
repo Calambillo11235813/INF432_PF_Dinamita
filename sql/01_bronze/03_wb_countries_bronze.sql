@@ -55,16 +55,26 @@ BEGIN
 
         SET @archivo = @ruta_limpia + N'\wb_countries.json';
 
-        -- Lectura nativa del archivo JSON completo en texto crudo
-        SET @sql = N'
-            SELECT @json_out = BulkColumn
-            FROM OPENROWSET(BULK ''' + REPLACE(@archivo, N'''', N'''''') + N''', SINGLE_CLOB) AS j;
-        ';
+        -- Lectura del archivo JSON completo en texto crudo con BULK INSERT
+        -- (mismo mecanismo y permisos que los CSV de bronze.load_bronze).
+        -- El terminador de fila 0x0b (tabulación vertical) no aparece en un JSON
+        -- válido, por lo que el archivo completo se lee como una sola fila.
+        CREATE TABLE #json_crudo (contenido NVARCHAR(MAX) NULL);
 
-        EXEC sp_executesql
-            @sql,
-            N'@json_out NVARCHAR(MAX) OUTPUT',
-            @json_out = @json OUTPUT;
+        SET @sql = N'
+            BULK INSERT #json_crudo
+            FROM ''' + REPLACE(@archivo, N'''', N'''''') + N'''
+            WITH (
+                CODEPAGE        = ''65001'',
+                DATAFILETYPE    = ''char'',
+                FIELDTERMINATOR = ''0x07'',
+                ROWTERMINATOR   = ''0x0b''
+            );';
+
+        EXEC sys.sp_executesql @sql;
+
+        SELECT @json = STRING_AGG(CAST(contenido AS NVARCHAR(MAX)), N'')
+        FROM #json_crudo;
 
         IF ISJSON(@json) <> 1
             THROW 50001, 'El archivo wb_countries.json no contiene un JSON válido.', 1;
@@ -103,7 +113,7 @@ BEGIN
             filas_cargadas, duracion_seg, estado
         )
         VALUES (
-            N'BRONZE', N'bronze.load_bronze_wb', N'bronze.wb_countries',
+            N'Bronce', N'bronze.load_bronze_wb', N'bronze.wb_countries',
             @filas, 0, @filas, DATEDIFF(SECOND, @t_inicio, @t_fin), N'OK'
         );
 

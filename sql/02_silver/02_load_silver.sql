@@ -61,13 +61,13 @@ BEGIN
 
         ;WITH revision AS (
             SELECT *,
-                COUNT(*) OVER (PARTITION BY row_id) AS repeticiones
+                ROW_NUMBER() OVER (PARTITION BY row_id ORDER BY order_date, order_id, product_id) AS repeticiones
             FROM #orders
         )
         UPDATE revision
         SET motivo = CASE
             WHEN row_id IS NULL THEN N'Row ID vacío o inválido'
-            WHEN repeticiones > 1 THEN N'Row ID duplicado'
+            WHEN repeticiones > 1 THEN N'Row ID duplicado (se conserva la primera ocurrencia)'
             WHEN order_id IS NULL THEN N'Falta el código de pedido'
             WHEN customer_id IS NULL THEN N'Falta el código de cliente'
             WHEN product_id IS NULL THEN N'Falta el código de producto'
@@ -117,7 +117,7 @@ BEGIN
 
         ;WITH revision AS (
             SELECT *,
-                COUNT(*) OVER (PARTITION BY order_id, region) AS repeticiones
+                ROW_NUMBER() OVER (PARTITION BY order_id, region ORDER BY returned DESC) AS repeticiones
             FROM #returns
         )
         UPDATE revision
@@ -125,7 +125,7 @@ BEGIN
             WHEN order_id IS NULL THEN N'Falta el código de pedido'
             WHEN region IS NULL THEN N'Falta la región'
             WHEN returned IS NULL THEN N'Indicador de devolución desconocido'
-            WHEN repeticiones > 1 THEN N'Pedido y región duplicados'
+            WHEN repeticiones > 1 THEN N'Pedido y región duplicados (se conserva la primera ocurrencia)'
         END;
 
         INSERT INTO silver.gs_returns (returned, order_id, region)
@@ -148,14 +148,14 @@ BEGIN
 
         ;WITH revision AS (
             SELECT *,
-                COUNT(*) OVER (PARTITION BY region) AS repeticiones
+                ROW_NUMBER() OVER (PARTITION BY region ORDER BY person) AS repeticiones
             FROM #people
         )
         UPDATE revision
         SET motivo = CASE
             WHEN region IS NULL THEN N'Falta la región'
             WHEN person IS NULL THEN N'Falta el código del responsable'
-            WHEN repeticiones > 1 THEN N'Región duplicada'
+            WHEN repeticiones > 1 THEN N'Región duplicada (se conserva el primer responsable)'
         END;
 
         INSERT INTO silver.gs_people (person, region)

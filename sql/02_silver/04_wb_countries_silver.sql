@@ -53,17 +53,16 @@ BEGIN
 
         SELECT @filas_leidas = COUNT(*) FROM bronze.wb_countries;
 
-        -- Garantizar idempotencia en rechazos al re-ejecutar
-        DELETE FROM etl.dwh_rejected_rows
-        WHERE capa = N'SILVER'
-          AND tabla_origen = N'bronze.wb_countries';
+        -- Los rechazos se conservan como historial: cada fila queda asociada
+        -- a su ejecución (etl.dwh_rejected_rows.ejecucion_id), por lo que
+        -- re-ejecutar no altera Plata y permite comparar cargas sucesivas.
 
         -- 1. Registrar rechazos (agregados regionales o registros sin clave ISO-3 válida)
         INSERT INTO etl.dwh_rejected_rows (
             capa, tabla_origen, clave_registro, regla_incumplida, detalle_fila
         )
         SELECT
-            N'SILVER',
+            N'Plata',
             N'bronze.wb_countries',
             LTRIM(RTRIM(b.iso3_code)),
             CASE
@@ -168,7 +167,7 @@ BEGIN
             filas_cargadas, duracion_seg, estado
         )
         VALUES (
-            N'SILVER',
+            N'Plata',
             N'silver.load_silver_wb',
             N'silver.wb_countries',
             @filas_leidas,

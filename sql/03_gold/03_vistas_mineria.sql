@@ -109,8 +109,9 @@ SELECT
     g.market,
     g.region,
     g.income_level,
-    v.ship_mode,
-    v.order_priority,
+    me.ship_mode,
+    pr.order_priority,
+    t.codigo_tramo                                          AS tramo_descuento,
     v.sales,
     v.quantity,
     v.discount,
@@ -119,12 +120,20 @@ SELECT
     CAST(v.es_devuelto AS INT)                              AS es_devuelto,
     v.profit,
     v.margen_pct,
-    CAST(v.es_perdida AS INT)                               AS es_perdida
+    CAST(v.es_perdida AS INT)                               AS es_perdida,
+    -- Claves sustitutas para guardar las predicciones en gold.fact_riesgo_perdida
+    v.fecha_pedido_key,
+    v.producto_key,
+    v.geografia_key,
+    v.tramo_descuento_key
 FROM gold.fact_ventas v
-INNER JOIN gold.dim_fecha f     ON f.fecha_key     = v.fecha_pedido_key
-INNER JOIN gold.dim_cliente c   ON c.cliente_key   = v.cliente_key
-INNER JOIN gold.dim_producto p  ON p.producto_key  = v.producto_key
-INNER JOIN gold.dim_geografia g ON g.geografia_key = v.geografia_key;
+INNER JOIN gold.dim_fecha f            ON f.fecha_key           = v.fecha_pedido_key
+INNER JOIN gold.dim_cliente c          ON c.cliente_key         = v.cliente_key
+INNER JOIN gold.dim_producto p         ON p.producto_key        = v.producto_key
+INNER JOIN gold.dim_geografia g        ON g.geografia_key       = v.geografia_key
+INNER JOIN gold.dim_modo_envio me      ON me.modo_envio_key     = v.modo_envio_key
+INNER JOIN gold.dim_prioridad pr       ON pr.prioridad_key      = v.prioridad_key
+INNER JOIN gold.dim_tramo_descuento t  ON t.tramo_descuento_key = v.tramo_descuento_key;
 GO
 
 /* ============================================================================
@@ -205,8 +214,9 @@ SELECT
     g.market,
     g.region,
     g.income_level,
-    e.ship_mode,
-    e.order_priority,
+    me.ship_mode,
+    me.sla_dias_objetivo,
+    pr.order_priority,
     COUNT(*)                                                               AS pedidos,
     SUM(e.total_unidades)                                                  AS total_unidades,
     CAST(SUM(e.ventas_pedido) AS DECIMAL(18, 2))                           AS ventas_totales,
@@ -221,16 +231,19 @@ SELECT
     SUM(CAST(e.es_devuelto AS INT))                                        AS pedidos_devueltos,
     CAST(AVG(CAST(e.es_devuelto AS FLOAT)) * 100.0 AS DECIMAL(10, 2))      AS tasa_devolucion_pct
 FROM gold.fact_envios e
-INNER JOIN gold.dim_fecha f     ON f.fecha_key     = e.fecha_pedido_key
-INNER JOIN gold.dim_geografia g ON g.geografia_key = e.geografia_key
+INNER JOIN gold.dim_fecha f        ON f.fecha_key       = e.fecha_pedido_key
+INNER JOIN gold.dim_geografia g    ON g.geografia_key   = e.geografia_key
+INNER JOIN gold.dim_modo_envio me  ON me.modo_envio_key = e.modo_envio_key
+INNER JOIN gold.dim_prioridad pr   ON pr.prioridad_key  = e.prioridad_key
 GROUP BY
     f.anio,
     f.trimestre,
     g.market,
     g.region,
     g.income_level,
-    e.ship_mode,
-    e.order_priority;
+    me.ship_mode,
+    me.sla_dias_objetivo,
+    pr.order_priority;
 GO
 
 /* ============================================================================
@@ -293,6 +306,7 @@ devol_pais AS (
     GROUP BY g.country
 )
 SELECT
+    COALESCE(dp.pais_key, -1)                                   AS pais_key,
     v.country,
     v.iso3_code,
     v.market,
@@ -319,6 +333,7 @@ SELECT
     COALESCE(e.dias_envio_promedio, 0)                          AS dias_envio_promedio,
     COALESCE(e.cumplimiento_sla_pct, 100)                       AS cumplimiento_sla_pct
 FROM ventas_pais v
+LEFT JOIN gold.dim_pais dp ON dp.country = v.country
 LEFT JOIN envios_pais e ON e.country = v.country
 LEFT JOIN devol_pais  d ON d.country = v.country;
 GO
