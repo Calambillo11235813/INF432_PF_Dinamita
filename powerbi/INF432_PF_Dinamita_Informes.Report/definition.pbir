@@ -3,7 +3,7 @@
   "version": "4.0",
   "datasetReference": {
     "byPath": {
-      "path": "../INF432_PF_G05_Informes.SemanticModel"
+      "path": "../INF432_PF_Dinamita_Informes.SemanticModel"
     }
   }
 }
